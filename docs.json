@@ -68,19 +68,23 @@
     "light": "/images/MEbyOmiselogo(onlight).svg",
     "dark": "/images/MEbyOmiselogo(ondark).svg"
   },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+"navbar": {
+  "links": [
+    {
+      "label": "Learn about MerchantE",
+      "href": "https://www.merchante.com/"
+    },
+    {
+      "label": "Support",
+      "href": "mailto:support@mintlify.com"
     }
-  },
+  ],
+  "primary": {
+    "type": "button",
+    "label": "Dashboard",
+    "href": "https://app.mintlify.com"
+  }
+},
   "contextual": {
     "options": [
       "copy",
