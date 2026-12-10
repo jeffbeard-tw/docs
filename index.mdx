@@ -97,14 +97,14 @@ export const Capability = ({ label, text }) => (
     <div className="mt-10 flex flex-wrap gap-4 justify-center">
       <a
         href="/quickstart"
-        className="px-6 py-3 rounded-lg font-semibold no-underline"
+        className="hero-btn hero-btn-primary px-6 py-3 rounded-lg font-semibold no-underline"
         style={{ background: brand.mint, color: brand.black, fontFamily: brand.body }}
       >
         Get started
       </a>
       <a
         href="/api-reference"
-        className="px-6 py-3 rounded-lg font-semibold no-underline"
+        className="hero-btn hero-btn-outline px-6 py-3 rounded-lg font-semibold no-underline"
         style={{
           border: `1px solid ${brand.offWhite}`,
           color: brand.offWhite,
@@ -112,6 +112,13 @@ export const Capability = ({ label, text }) => (
         }}
       >
         API reference
+      </a>
+      <a
+        href="/guides"
+        className="hero-btn hero-btn-primary px-6 py-3 rounded-lg font-semibold no-underline"
+        style={{ background: brand.mint, color: brand.black, fontFamily: brand.body }}
+      >
+        API guides
       </a>
     </div>
   </div>
