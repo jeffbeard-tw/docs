@@ -1,0 +1,43 @@
+/* Hover and focus states for the three hero buttons on the home page.
+   The base colors stay inline in index.mdx; the hover rules use !important
+   so they can override those inline styles. Brand tokens: mint #80FFBF, green #30BF8F. */
+
+.hero-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-btn:hover,
+.hero-btn:focus-visible {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* Filled mint buttons: lift and a soft green glow */
+.hero-btn-primary:hover,
+.hero-btn-primary:focus-visible {
+  box-shadow: 0 8px 24px rgba(48, 191, 143, 0.4);
+}
+
+/* Outlined button: border and text turn mint, with a faint glow */
+.hero-btn-outline:hover,
+.hero-btn-outline:focus-visible {
+  border-color: #80ffbf !important;
+  color: #80ffbf !important;
+  box-shadow: 0 8px 24px rgba(48, 191, 143, 0.2);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid #80ffbf;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn {
+    transition: none;
+  }
+
+  .hero-btn:hover,
+  .hero-btn:focus-visible {
+    transform: none;
+  }
+}
