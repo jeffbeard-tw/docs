@@ -149,13 +149,12 @@
 
 /* Download PDF: quieter outline */
 .guide-tile .guide-tile-pdf {
-  border: 1px solid rgba(128, 255, 191, 0.4);
+  border: 1px solid #80ffbf;
 }
 
 /* Click to View: bolder mint outline, as in the reference button */
 .guide-tile .guide-tile-view {
-  border: 2px solid #80ffbf;
-  padding: 6px 12px;
+  border: 1px solid #80ffbf;
 }
 
 .guide-tile .guide-tile-pdf:hover {
