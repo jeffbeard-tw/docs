@@ -1,6 +1,7 @@
 ---
 title: "API guides"
 description: "Integration guides for the MerchantE APIs."
+mode: "wide"
 ---
 
 export const icons = {
@@ -91,8 +92,28 @@ export const GuideTile = ({ title, description, href, icon, pdf, label = "REST A
     </div>
     <a href={href} className="guide-tile-title">{title}</a>
     <div className="guide-tile-text">{description}</div>
-    {pdf && (
-      <a href={pdf} className="guide-tile-pdf" download>
+    <div className="guide-tile-actions">
+      {pdf && (
+        <a href={pdf} className="guide-tile-pdf" download>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" x2="12" y1="15" y2="3" />
+          </svg>
+          Download PDF
+        </a>
+      )}
+      <a href={href} className="guide-tile-view">
         <svg
           viewBox="0 0 24 24"
           width="16"
@@ -104,13 +125,12 @@ export const GuideTile = ({ title, description, href, icon, pdf, label = "REST A
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" x2="12" y1="15" y2="3" />
+          <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+          <circle cx="12" cy="12" r="3" />
         </svg>
-        Download PDF
+        Click to View
       </a>
-    )}
+    </div>
   </div>
 );
 
