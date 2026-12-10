@@ -8,6 +8,10 @@
     "dark": "#0F4D42"
   },
   "favicon": "/favicon.svg",
+  "appearance": {
+    "default": "dark",
+    "strict": false
+},
   "navigation": {
     "pages": [
       {
