@@ -4,10 +4,35 @@
    not taken from the brand guideline. Replace if you have official values. */
 
 .guide-grid {
+  /* How far the grid extends left of the page's normal content edge.
+     Increase to move the first column closer to the side menu; set to 0px to undo.
+     Tune this in the preview: the right value depends on the theme's content padding. */
+  --guide-grid-shift: 24px;
+
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin: 24px 0;
+  margin: 24px 0 24px calc(-1 * var(--guide-grid-shift));
+}
+
+/* Fewer columns on narrower screens so tiles stay readable. */
+@media (max-width: 1200px) {
+  .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Below the desktop breakpoint the side menu collapses, so no left shift is needed. */
+@media (max-width: 1024px) {
+  .guide-grid {
+    --guide-grid-shift: 0px;
+  }
 }
 
 .guide-tile {
@@ -95,24 +120,42 @@
   margin-bottom: 20px;
 }
 
-/* Download button: sits above the stretched title link and is pinned to the tile bottom. */
-.guide-tile .guide-tile-pdf {
+/* Action row: sits above the stretched title link and is pinned to the tile bottom. */
+.guide-tile-actions {
   position: relative;
   z-index: 2;
-  align-self: flex-start;
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: auto;
+}
+
+.guide-tile .guide-tile-pdf,
+.guide-tile .guide-tile-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 7px 12px;
-  border: 1px solid rgba(128, 255, 191, 0.4);
-  border-radius: 8px;
+  border-radius: 10px;
   font-family: "DM Sans", system-ui, sans-serif;
   font-size: 13px;
   font-weight: 500;
   color: #80ffbf;
   text-decoration: none;
+  border-bottom: none;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Download PDF: quieter outline */
+.guide-tile .guide-tile-pdf {
+  border: 1px solid rgba(128, 255, 191, 0.4);
+}
+
+/* Click to View: bolder mint outline, as in the reference button */
+.guide-tile .guide-tile-view {
+  border: 2px solid #80ffbf;
+  padding: 6px 12px;
 }
 
 .guide-tile .guide-tile-pdf:hover {
@@ -120,14 +163,20 @@
   border-color: #80ffbf;
 }
 
-.guide-tile .guide-tile-pdf:focus-visible {
+.guide-tile .guide-tile-view:hover {
+  background: rgba(48, 191, 143, 0.16);
+}
+
+.guide-tile .guide-tile-pdf:focus-visible,
+.guide-tile .guide-tile-view:focus-visible {
   outline: 2px solid #80ffbf;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .guide-tile,
-  .guide-tile .guide-tile-pdf {
+  .guide-tile .guide-tile-pdf,
+  .guide-tile .guide-tile-view {
     transition: none;
   }
 }
