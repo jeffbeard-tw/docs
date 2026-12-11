@@ -89,9 +89,9 @@ export const Capability = ({ label, text }) => (
       className="mt-6 text-lg max-w-2xl mx-auto leading-relaxed"
       style={{ fontFamily: brand.body, color: "#D0D5DB" }}
     >
-      Integrate and build with the MerchantE APIs to process, manage, and
-      embed payments and platform operations directly into your website,
-      mobile app, or custom software.
+      Build with the MerchantE APIs to process, manage, and embed payments.
+      Integrate platform operations directly into your website, mobile app,
+      or custom software.
     </p>
 
     <div className="mt-10 flex flex-wrap gap-4 justify-center">
@@ -100,7 +100,7 @@ export const Capability = ({ label, text }) => (
         className="hero-btn hero-btn-primary px-6 py-3 rounded-lg font-semibold no-underline"
         style={{ background: brand.mint, color: brand.black, fontFamily: brand.body }}
       >
-        Get started
+        Quickstart
       </a>
       <a
         href="/api-reference"
@@ -111,43 +111,21 @@ export const Capability = ({ label, text }) => (
           fontFamily: brand.body,
         }}
       >
-        API reference
+        Reference
       </a>
       <a
         href="/guides"
         className="hero-btn hero-btn-primary px-6 py-3 rounded-lg font-semibold no-underline"
         style={{ background: brand.mint, color: brand.black, fontFamily: brand.body }}
       >
-        API guides
+        Guides
       </a>
     </div>
   </div>
 </div>
 
-{/* Navigation cards */}
-<div className="max-w-5xl mx-auto px-6 pt-12 pb-8 grid sm:grid-cols-3 gap-5">
-  <HeroCard
-    title="Quickstart"
-    description="Get set up and make your first API call."
-    href="/quickstart"
-    icon="rocket"
-  />
-  <HeroCard
-    title="API reference"
-    description="Explore endpoints, parameters, and examples for the Payment Gateway API and other MerchantE APIs."
-    href="/api-reference"
-    icon="code"
-  />
-  <HeroCard
-    title="API guides"
-    description="Step-by-step integration tutorials for common tasks."
-    href="/guides"
-    icon="book-open"
-  />
-</div>
-
 {/* What you can do */}
-<div className="max-w-5xl mx-auto px-6 pt-8 pb-20">
+<div className="max-w-5xl mx-auto px-6 pt-12 pb-8">
   <div
     className="rounded-2xl p-8 border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900/40"
     style={{ borderLeft: `4px solid ${brand.green}` }}
@@ -173,4 +151,26 @@ export const Capability = ({ label, text }) => (
       />
     </div>
   </div>
+</div>
+
+{/* Navigation cards */}
+<div className="max-w-5xl mx-auto px-6 pt-8 pb-20 grid sm:grid-cols-3 gap-5">
+  <HeroCard
+    title="Get started"
+    description="Get set up and make your first API call."
+    href="/quickstart"
+    icon="rocket"
+  />
+  <HeroCard
+    title="API reference"
+    description="Explore endpoints, parameters, and examples for the Payment Gateway API and other MerchantE APIs."
+    href="/api-reference"
+    icon="code"
+  />
+  <HeroCard
+    title="API guides"
+    description="Step-by-step integration tutorials for common tasks."
+    href="/guides"
+    icon="book-open"
+  />
 </div>
