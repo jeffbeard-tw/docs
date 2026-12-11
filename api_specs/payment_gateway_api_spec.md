@@ -158,8 +158,7 @@ Processing section.
 ## Dynamic Doing Business As (DBA)
 
 The use of Dynamic Doing Business As (DBA) requires ME Risk approval.
-Please contact Solution Consulting at [solution.consulting@merchante.com](mailto:solution.consulting@merchante.com)
-for more information. Data in these fields will override the profile DBA
+For approval, make a [Sales Engineering support request](https://merchante.atlassian.net/servicedesk/customer/portal/12/create/101). Data in these fields will override the profile DBA
 data. The client must complete Payment Gateway Certification for this
 feature and provide a static prefix value of 3, 7, or 12 characters to
 be set in the merchant profile. If the merchant profile is not allowed
