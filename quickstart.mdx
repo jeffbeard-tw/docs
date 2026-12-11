@@ -7,17 +7,21 @@ This guide walks you through sending a test payment to the certification environ
 
 ## 1. Get test credentials
 
-1. Visit the [MerchantE developer portal](http://developer.merchante.com).
+1. Visit the [MerchantE developer portal](https://developer.merchante.com).
 2. Submit the certification request form.
 3. Receive your credentials by email. The [API specification](/api-reference/payment-gateway/sales/process-payment-transaction) says to expect them within 24 to 48 hours.
 
 You receive two values:
 
-- `profile_id`: your merchant ID.
-- `profile_key`: your API password.
+- `profile_id`: your 20-digit merchant ID.
+- `profile_key`: your 32-character API password.
 
 <Warning>
   Treat `profile_key` like a password. Never commit it to source control or expose it in client-side code.
+</Warning>
+
+<Warning>
+  Use only test profile credentials in the certification environment. Certification transactions are not settled and don't charge cards. Production credentials used for testing result in actual charges.
 </Warning>
 
 ## 2. Configure your client
@@ -37,12 +41,23 @@ curl -X POST "https://cert.merchante-solutions.com/mes-api/tridentApi" \
   --data-urlencode "profile_id=$ME_PROFILE_ID" \
   --data-urlencode "profile_key=$ME_PROFILE_KEY" \
   --data-urlencode "transaction_type=D" \
+  --data-urlencode "account_data_source=@" \
   --data-urlencode "card_number=4012301230121237" \
-  --data-urlencode "card_exp_date=12/30" \
+  --data-urlencode "card_exp_date=1230" \
   --data-urlencode "transaction_amount=1.00"
 ```
 
+The request uses these values:
+
+- `transaction_type=D` is a sale.
+- `account_data_source=@` indicates a manually keyed card.
+- `card_exp_date` uses the `MMYY` format.
+
 The response is a set of `name=value` pairs, such as `transaction_id`, `error_code` and `auth_response_text`. An `error_code` of `000` indicates success.
+
+```text
+transaction_id=7f84a42eeb393eafb76b327ec62eb693&error_code=000&auth_response_text=Approval+T40792&auth_code=T40792&avs_result=0
+```
 
 ## Next steps
 
