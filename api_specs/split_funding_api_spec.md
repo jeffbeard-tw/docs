@@ -2,6 +2,10 @@
 title: "Split Funding API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
+
 ## Summary
 
 The purpose of this document is to provide our partners with an informative reference to be utilized while successfully integrating with the Split Funding API offered by MerchantE by Omise (ME). This API was designed to enable our partners' businesses to split their daily settlement amount into two different bank accounts.
