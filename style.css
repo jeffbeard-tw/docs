@@ -14,7 +14,8 @@
 /* GET: green-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-get {
   background-color: rgb(74 222 128 / 0.2);
-  border-color: rgb(74 222 128 / 0.4);
+  border: 1px solid #86EFAC !important; /* green-300 */
+  box-shadow: none !important;
   color: rgb(21 128 61);
 }
 .dark .api-tile-get {
@@ -23,7 +24,8 @@
 /* POST: blue-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-post {
   background-color: rgb(96 165 250 / 0.2);
-  border-color: rgb(96 165 250 / 0.4);
+  border: 1px solid #93C5FD !important; /* blue-300 */
+  box-shadow: none !important;
   color: rgb(29 78 216);
 }
 .dark .api-tile-post {
@@ -32,7 +34,8 @@
 /* PATCH: orange-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-patch {
   background-color: rgb(251 146 60 / 0.2);
-  border-color: rgb(251 146 60 / 0.4);
+  border: 1px solid #FDBA74 !important; /* orange-300 */
+  box-shadow: none !important;
   color: rgb(194 65 12);
 }
 .dark .api-tile-patch {
@@ -40,12 +43,14 @@
 }
 .api-tile-other {
   background-color: rgb(249 250 251);
-  border-color: rgb(229 231 235);
+  border: 1px solid #9CA3AF !important; /* gray-400 */
+  box-shadow: none !important;
   color: rgb(55 65 81);
 }
 .dark .api-tile-other {
   background-color: rgb(24 24 27 / 0.4);
-  border-color: rgb(39 39 42);
+  border: 1px solid #A1A1AA !important; /* zinc-400 */
+  box-shadow: none !important;
   color: rgb(212 212 216);
 }
 
