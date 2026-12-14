@@ -2,6 +2,10 @@
 title: "Sub-Merchant API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
+
 This document describes how a Payment Facilitator can onboard sub-merchants. This allows the Payment Facilitator to process payments for the sub-merchant using their merchant Identification number. The Sub-Merchant API has been adapted from the Partner to Portal API to allow for sub-merchants to be more quickly onboarded.
 
 ## Documentation
