@@ -45,10 +45,6 @@ paths:
   /funding-amounts:
     post:
       summary: Create or modify funding amounts
-      x-mint:
-        content: |
-          Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-
       description: |
         Used to create or modify MerchantFundingAmount for approved, non-PIN-debit, cardholder-debit or credit Transactions.
 
