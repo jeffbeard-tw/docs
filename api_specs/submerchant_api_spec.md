@@ -176,7 +176,7 @@ Use the access_token in the Authorization section of the request.
 
 ## POST Create Application Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**POST {instance_url}/services/apexrest/merchant-application-payfac/** **POST {instance_url}/services/apexrest/merchant-application-payfac/**
 
 Set the Is_ME_Underwriting__c parameter:
 
@@ -299,7 +299,7 @@ Set the Is_ME_Underwriting__c parameter:
 
 ## POST Update Record Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**POST {instance_url}/services/apexrest/merchant-application-payfac/** **POST {instance_url}/services/apexrest/merchant-application-payfac/**
 
 ### Request
 
@@ -380,7 +380,7 @@ Set the Is_ME_Underwriting__c parameter:
 
 **File Attachment Size Limit:** 100 MB
 
-**POST {instance_url}/services/data/v54.0/composite/tree/Attachment**
+**POST {instance_url}/services/data/v54.0/composite/tree/Attachment** **POST {instance_url}/services/data/v54.0/composite/tree/Attachment**
 
 ### Request
 
@@ -433,7 +433,7 @@ Opportunity_Id refers to the SFId value associated with the ObjectType: Opportun
 
 ## GET Application Status Sample
 
-**GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}**
+**GET {instance_url}/services/apexrest/merchant-application-status/**{OPPORTUNITY_ID} **GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}**
 
 ### Wholesale PayFac Response
 
