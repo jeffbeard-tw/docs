@@ -78,6 +78,16 @@
   font-size: 0.875rem;
   line-height: 1.5;
 }
+/* Section headings: dark text in light mode, brand mint in dark mode. */
 [data-layout-item="content"] h2 {
   color: #05080D;
+}
+.dark [data-layout-item="content"] h2 {
+  color: #80FFBF;
+}
+
+/* Method labels (GET / POST / PATCH) inside API tiles: offWhite in dark mode.
+   Targets only the first span (the method); the endpoint title keeps its tile color. */
+.dark .api-tile .text-xs {
+  color: #F2F2F2;
 }
