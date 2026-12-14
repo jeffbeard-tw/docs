@@ -2,6 +2,9 @@
 title: "Account Updater API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
 
 The MerchantE by Omise (ME) Account Updater Service (AUS) helps merchants who do installment, recurring, or on-demand billing obtain updated credit card expiration dates and/or account numbers. AUS also identifies cards that have been closed with no new number assigned. By programmatically uploading a data file with account information to MerchantE through a simple API, an inquiry will be made to both Visa and MasterCard.
 
