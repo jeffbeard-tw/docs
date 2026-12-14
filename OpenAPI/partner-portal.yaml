@@ -45,6 +45,10 @@ paths:
   /services/oauth2/token:
     post:
       summary: Get Authentication Token
+      x-mint:
+        content: |
+          Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+
       description: |
         Generate an OAuth 2.0 access token for API authentication.
         
