@@ -11,7 +11,7 @@
 .api-tile:hover {
   transform: translateY(-0.125rem);
 }
-/* GET: green-400 @ 20% background, white-700 text (light) / green-400 text (dark) */
+/* GET: green-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-get {
   background-color: rgb(74 222 128 / 0.2);
   border-color: rgb(74 222 128 / 0.4);
@@ -20,7 +20,7 @@
 .dark .api-tile-get {
   color: rgb(74 222 128);
 }
-/* POST: blue-400 @ 20% background, white-700 text (light) / blue-400 text (dark) */
+/* POST: blue-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-post {
   background-color: rgb(96 165 250 / 0.2);
   border-color: rgb(96 165 250 / 0.4);
@@ -29,7 +29,7 @@
 .dark .api-tile-post {
   color: rgb(96 165 250);
 }
-/* PATCH: orange-400 @ 20% background, white-700 text (light) / orange-400 text (dark) */
+/* PATCH: orange-400 @ 20% background, white-700 text (light) / white-400 text (dark) */
 .api-tile-patch {
   background-color: rgb(251 146 60 / 0.2);
   border-color: rgb(251 146 60 / 0.4);
