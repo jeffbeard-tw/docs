@@ -2,6 +2,10 @@
 title: "Batch Processing API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
+
 The MerchantE by Omise (ME) Batch Processing API enables merchants and resellers to process live credit card transactions in a batch format. Additionally, merchants can utilize the ME reporting tool to upload batches manually.
 
 ## Related documentation
