@@ -2,6 +2,10 @@
 title: "Payment Gateway API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
+
 The MerchantE by Omise Payment Gateway API lets merchants and resellers process live credit card transactions.
 
 ## Credit Card Processing
