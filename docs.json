@@ -124,5 +124,8 @@
     "params": {
       "expanded": "all"
     }
+  },
+  "interaction": {
+    "drilldown": true
   }
 }
