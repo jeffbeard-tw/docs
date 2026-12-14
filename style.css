@@ -86,8 +86,9 @@
   color: #80FFBF;
 }
 
-/* Method labels (GET / POST / PATCH) inside API tiles: offWhite in dark mode.
-   Targets only the first span (the method); the endpoint title keeps its tile color. */
-.dark .api-tile .text-xs {
-  color: #F2F2F2;
+/* Tile text (method label + endpoint title): offWhite in dark mode.
+   !important guards against theme styles overriding the color. */
+.dark .api-tile,
+.dark .api-tile span {
+  color: #F2F2F2 !important;
 }
