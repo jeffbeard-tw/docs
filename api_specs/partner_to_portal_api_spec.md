@@ -2,6 +2,10 @@
 title: "Partner to Portal API Guide"
 ---
 
+<div className="sr-only">
+  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
+</div>
+
 The MerchantE by Omise (ME) Partner to Portal API offers a streamlined process to pass merchant business information related to a sales opportunity, a partial application, or a completed application to MerchantE. This API model is based on the MerchantE application and the business information required to underwrite and onboard merchants with our company.
 
 Clients of this API are granted the ability to create, update, or delete objects containing business information specific to an opportunity, directly from their own customer relationship management system. These objects are then transposed to the Partner Portal in a viewable format, where they will display data needed to onboard the account so that the merchant may begin to process credit card transactions.
