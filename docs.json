@@ -79,6 +79,11 @@
       "href": "https://www.merchante.com/support"
     }
   ],
+  "primary": {
+    "type":  "button",
+    "label": "Support",
+    "href": "https://www.merchante.com/support"
+  }  
 },
   "contextual": {
     "options": [
