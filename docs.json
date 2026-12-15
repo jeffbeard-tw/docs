@@ -79,11 +79,6 @@
       "href": "https://www.merchante.com/support"
     }
   ],
-  "primary": {
-    "type": "button",
-    "label": "Dashboard",
-    "href": "https://app.mintlify.com"
-  }
 },
   "contextual": {
     "options": [
