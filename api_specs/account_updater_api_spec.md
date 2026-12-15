@@ -1,5 +1,5 @@
 ---
-title: Account Updater API Specification
+title: Account Updater API Guide
 ---
 
 
