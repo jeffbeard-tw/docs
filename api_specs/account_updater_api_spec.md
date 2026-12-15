@@ -1,10 +1,7 @@
----
-title: "Account Updater API Guide"
----
 
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
+# Account Updater API Specification
+
+## Overview
 
 The MerchantE by Omise (ME) Account Updater Service (AUS) helps merchants who do installment, recurring, or on-demand billing obtain updated credit card expiration dates and/or account numbers. AUS also identifies cards that have been closed with no new number assigned. By programmatically uploading a data file with account information to MerchantE through a simple API, an inquiry will be made to both Visa and MasterCard.
 
@@ -28,11 +25,11 @@ In this document, the term credit card associations are sometimes used to descri
 
 In addition, Visa, MasterCard, and Discover have their own brand names for these products. There may be some paperwork or collateral material where the association-specific product name is used. Keep in mind that the Visa Account Updater (VAU), MasterCard Automatic Billing Updater (ABU), and Discover Network Account Updater (DAU) all fall under the MerchantE Account Updater Service (AUS).
 
-# Certification Process
+## Certification Process
 
 Merchants must be certified to use AUS with ME. A member of the ME certification team will be assigned to work directly with the merchant. The primary aim of certification is to validate that a request file can be formed accurately and transmitted successfully.
 
-## Certification Flow
+### Certification Flow
 
 The certification process is simple and is comprised of four steps:
 
@@ -50,7 +47,7 @@ The certification process is simple and is comprised of four steps:
 1. **Conduct certification testing:** Submit file to certification simulator and review results file. Transactions in a test file will not be sent to the card associations to obtain actual results. Upon successful completion of this phase, the AUS account will be removed from ```Test``` mode and submission of production files can begin.
 1. **Submit First Production File:** Submit the first production file and validate results. This is to determine that no enrollment errors have been returned from the associations.
 
-## Email Addresses
+### Email Addresses
 
 Email alerts are sent out under the following conditions:
 
@@ -59,9 +56,9 @@ Email alerts are sent out under the following conditions:
 
 Since both events require immediate attention, it is critical that MerchantE has an email address on file for the person responsible for handling these situations. It is also necessary to validate that emails from ME can be received at that address. During the certification process, a test email will be sent and receipt of email will be verified. It may be necessary to add ME to a list of acceptable senders if SPAM filters are blocking receipt.
 
-All emails will originate from [accountupdater@merchante-solutions.com](mailto:accountupdater@merchante-solutions.com).
+All emails will originate from <accountupdater@merchante-solutions.com>.
 
-## Testing
+### Testing
 
 While AUS is setup in **Test** mode, no data will be sent to the card associations for verification or updates. All files sent will be processed by our simulated test environment. This test environment will only process specific test values and return specific responses. Any other value sent in a test request file will not produce a response value.
 
@@ -98,11 +95,11 @@ The following table lists test scenarios and expected response values.
 - There are two testing values that will return two response values, each from different card associations. This simulates the case where a card is switched from one type to another, such as a Visa becoming a MasterCard.
 - When using Card Store ID values, card numbers will be returned truncated to the first 6 and last 4 digits, such as 480500xxxxxx0058.
 
-# Request and Response Formats
+## Request and Response Formats
 
 This chapter describes both the request and response file layouts.
 
-## Request File Layout
+### Request File Layout
 
 Merchants will use the following message format to create files to send to ME via the API. The file is transmitted using a multi-part form post. The file starts with a header record, is followed by some number of detail records, and is terminated with a trailer record. The header record will identify the merchant and specify a format version. Detail records list the card account numbers to be checked, a card type and an expiration date. The trailer record terminates the file and gives a count of the detail records sent.
 
@@ -151,7 +148,7 @@ The following is a sample file using the 32-character Card Store ID value (under
 
 The following is the same sample file with dots representing blank spaces and paragraph marks displaying carriage returns.
 
-## Response File Format
+### Response File Format
 
 A response file format that delivers the VAU/ABU response data follows. The general layout of the file is a leading header record with a version ID and merchant number, followed by some number of detail records and a final trailer record giving a count of the detail records contained in the file.
 
@@ -205,7 +202,7 @@ The following is the same sample file with dots representing blank spaces and pa
 
 **Note:** In all of these file samples, 32 blank spaces are found at the end of each record because the optional Discretionary Data field was not submitted.
 
-## Response Codes
+### Response Codes
 
 The following table lists all possible responses from each updater service and maps it to a unique ME response code.
 
@@ -225,7 +222,7 @@ The following table lists all possible responses from each updater service and m
 | MERCHERR | Unregistered merchant |
 | OVERRIDE | Correction to a previous response |
 
-# API Specification
+## API Specification
 
 The API will support three functions:
 
@@ -239,7 +236,7 @@ API response data that is not a file download is delivered as Content-Type text/
 
 API file downloads will deliver the file data in the response if successful. If an error occurs the response will contain a standard response code and message. The client will need to be able to detect which response is being delivered in order to correctly handle it. The presence of files download data will be indicated in the standard manner in HTTP responses, via the Content-Disposition header (```Content-Disposition: attachment; filename="xxx"```).
 
-## Upload File
+### Upload File
 
 Base URL: `https://www.merchante-solutions.com/srv/api/ausUpload?`
 
@@ -265,7 +262,7 @@ An http response is returned indicating the outcome of the upload along with a r
 | rspMessage | 200 | AN | Response message |
 | reqfId | 12 | N | AUS system generated request file ID |
 
-## Status Inquiry
+### Status Inquiry
 
 Base URL `https://www.merchante-solutions.com/srv/api/ausStatus?`
 
@@ -296,7 +293,7 @@ File statuses are returned using the following parameters. Because multiple stat
 | rspfId_n | 12 | N | If the status includes an available response, the AUS system generated response file ID is provided here. Not present if response data is unavailable. |
 | dlCount_n | 4 | N | Indicates how many times response file has been downloaded. Not present if response data is unavailable. 0 generally indicates this is a new response file to be processed by the merchant. |
 
-## Download File
+### Download File
 
 Base URL `https://www.merchante-solutions.com/srv/api/ausDownload?`
 
@@ -320,7 +317,7 @@ If the response file is valid the response file data is returned as a response. 
 | rspCode | 4 | N | Response code, 0 = OK, see error table. |
 | rspMessage | 200 | AN | Response message |
 
-## Response Codes
+### Response Codes
 
 | **Response Code** | **Description** |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
@@ -334,9 +331,9 @@ If the response file is valid the response file data is returned as a response. 
 | 101 | AUS status error, the statusFilter value sent was invalid |
 | 102 | AUS response file ID invalid |
 
-# File Upload and Download
+## File Upload and Download
 
-## Request File Upload
+### Request File Upload
 
 Request files are uploaded through a simple web interface that is part of the ME Web Reporting site.
 
@@ -401,7 +398,7 @@ at 888-288-2692 or help@merchante.com.
 DO NOT REPLY TO THIS MESSAGE - This email has been automatically generated.
 ```
 
-## Response File Retrieval
+### Response File Retrieval
 
 ![Account Updater Service menu with View Response Files](media/image16.png)Processed files are retrieved through the same web interface. A user will log in to the ME Web Reporting site, navigate to the Account Updater Service option, and select View Response Files:
 
@@ -464,7 +461,7 @@ at 888-288-2692 or help@merchante.com.
 DO NOT REPLY TO THIS MESSAGE - This email has been automatically generated.
 ```
 
-# Account Updater Summary Report
+## Account Updater Summary Report
 
 An **Account Updater Summary Report** is available to view a summary of the activity for a user-defined date range. The Summary Report provides statistics on the:
 
@@ -488,7 +485,7 @@ The **Total Matches** link opens a new window that contains specific response co
 
 **Note:** Only Visa provides non-match response codes; MasterCard does not make that information available.
 
-## Version History with Revisions and Changelog
+### Version History with Revisions and Changelog
 
 | **Date** | **Description** |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------ |

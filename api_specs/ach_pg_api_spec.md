@@ -1,11 +1,4 @@
----
-title: "Payment Gateway ACH API Guide"
----
-
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
-
+# Payment Gateway ACH API Specification
 
 The MerchantE by Omise Payment Gateway ACH API lets merchants process payments and refunds with checking account information through the Automated Clearing House (ACH) system.
 
@@ -112,9 +105,9 @@ The following table shows the transaction workflow for a regular originated tran
 
 **Note:** For guaranteed next day debits, transactions must be sent before 10:00 PM EST.
 
-# Request Fields Parameters
+## Request Fields Parameters
 
-## Transaction type
+### Transaction type
 
 The `transaction_type` field tells the Payment Gateway which API is processing the request. All ACH requests use `transaction_type=H`. The `ach_request` field then tells the Payment Gateway which ACH operation to perform.
 
@@ -130,7 +123,7 @@ The following table describes all supported `ach_request` values.
 | Store Account | STORE | Securely stores a customer account number and returns a 32-character GUID to use in its place. Use the `transaction_id` in the response as the customer's `account_id`. |
 | Delete Account | DELETE | Deletes a stored account number. |
 
-## Authorization type
+### Authorization type
 
 The `auth_type` field describes the type of authorization being submitted.
 
@@ -145,7 +138,7 @@ If you don't send `auth_type`, the gateway uses `WEB` (online authorization).
 | TEL | Telephone voice authorization |
 | WEB | Online authorization (default) |
 
-## Request types
+### Request types
 
 The API accepts five types of requests:
 
@@ -155,14 +148,14 @@ The API accepts five types of requests:
 - Store Account
 - Delete Account
 
-## Sale
+### Sale
 
 A Sale transaction charges a customer for goods or services.
 
 | **Field** | **Description** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| profile_id | **Required.** ID issued by MerchantE | 94100099999900000001 | N (20) |
-| profile_key | **Required.** API password assigned by MerchantE | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | **Required.** ID issued by MerchantE | yyy | N (20) |
+| profile_key | **Required.** API password assigned by MerchantE | xxx | AN (32) |
 | transaction_type | **Required.** H = ACH API transaction type | H | A (1) |
 | ach_request | **Required.** SALE = Sale transaction | SALE | A (8 (max)) |
 | auth_type | **Optional.** Type of authorization being submitted. CCD = Business-to-business (B2B) paper authorization, PPD = Consumer paper authorization, TEL = Telephone voice authorization, WEB = Online authorization. The default value is WEB. If no value is submitted, the system processes the transaction like an online authorization. | WEB | A (3) |
@@ -176,7 +169,7 @@ A Sale transaction charges a customer for goods or services.
 | ref_num | **Required.** Merchant-generated data field | Item ID 3689234 | AN (96 (max)) |
 | ip_address | **Conditional.** IP address of the customer. ip_address is required for WEB authorizations. | 74.125.224.72 | AN+ (15) |
 
-## Credit
+### Credit
 
 A Credit transaction refunds a customer for goods or services.
 
@@ -184,8 +177,8 @@ Credit isn't available for WEB transactions. Use PPD or CCD to process credits f
 
 | **Field** | **Description** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| profile_id | **Required.** ID issued by MerchantE | 94100099999900000001 | N (20) |
-| profile_key | **Required.** API password assigned by MerchantE | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | **Required.** ID issued by MerchantE | yyy | N (20) |
+| profile_key | **Required.** API password assigned by MerchantE | xxx | AN (32) |
 | transaction_type | **Required.** H = ACH API transaction type | H | A (1) |
 | ach_request | **Required.** CREDIT = Credit transaction | CREDIT | A (8 (max)) |
 | auth_type | **Optional.** Type of authorization being submitted. CCD = Business-to-business (B2B) paper authorization, PPD = Consumer paper authorization | CCD | A (3) |
@@ -194,7 +187,7 @@ Credit isn't available for WEB transactions. Use PPD or CCD to process credits f
 | account_id | **Conditional.** Stored customer account information. This is the transaction_id response from a Store Account request. The routing number isn't stored with it, so send transit_num in the same request. account_id is required if account_num isn't used. | c0ed89a21f193873... | AN (32) |
 | account_type | **Required.** Type of customer account for the ACH transaction. C = Customer checking account, S = Customer savings account | C | A (1) |
 
-## Void
+### Void
 
 A Void transaction deletes a transaction.
 
@@ -202,13 +195,13 @@ Void is only available until the transaction has been processed.
 
 | **Field** | **Description** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| profile_id | **Required.** ID issued by MerchantE | 94100099999900000001 | N (20) |
-| profile_key | **Required.** API password assigned by MerchantE | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | **Required.** ID issued by MerchantE | yyy | N (20) |
+| profile_key | **Required.** API password assigned by MerchantE | xxx | AN (32) |
 | transaction_type | **Required.** H = ACH API transaction type | H | A (1) |
 | ach_request | **Required.** VOID = Void transaction | VOID | A (8 (max)) |
 | transaction_id | **Required.** Transaction ID of the transaction to be voided | 755f9180808f3725... | AN (32) |
 
-## Store Account
+### Store Account
 
 A Store Account transaction securely stores a customer account number and returns a 32-character Globally Unique Identifier (GUID) to use in its place.
 
@@ -216,31 +209,31 @@ Use the `transaction_id` in the response as the customer's `account_id` in subse
 
 | **Field** | **Description** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| profile_id | **Required.** ID issued by MerchantE | 94100099999900000001 | N (20) |
-| profile_key | **Required.** API password assigned by MerchantE | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | **Required.** ID issued by MerchantE | yyy | N (20) |
+| profile_key | **Required.** API password assigned by MerchantE | xxx | AN (32) |
 | transaction_type | **Required.** H = ACH API transaction type | H | A (1) |
 | ach_request | **Required.** STORE = Store Account transaction | STORE | A (8 (max)) |
 | account_num | **Required.** Customer bank account number | 3300674738 | N (17 (max)) |
 
-## Delete Account
+### Delete Account
 
 A Delete Account transaction deletes a stored account number.
 
 | **Field** | **Description** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| profile_id | **Required.** ID issued by MerchantE | 94100099999900000001 | N (20) |
-| profile_key | **Required.** API password assigned by MerchantE | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | **Required.** ID issued by MerchantE | yyy | N (20) |
+| profile_key | **Required.** API password assigned by MerchantE | xxx | AN (32) |
 | transaction_type | **Required.** H = ACH API transaction type | H | A (1) |
 | ach_request | **Required.** DELETE = Delete Account transaction | DELETE | A (8 (max)) |
 | account_id | **Required.** Stored customer account information. This is the transaction_id response from a Store Account request. | c0ed89a21f193873... | AN (32) |
 
-# Response Fields & Codes
+## Response Fields & Codes
 
 Each response contains three fields: `transaction_id`, `error_code`, and `auth_response_text`.
 
 **Best Practice:** Record `transaction_id` responses for your own future reference.
 
-## Response fields
+### Response fields
 
 The following table gives the response field descriptions and an example response.
 
@@ -250,7 +243,7 @@ The following table gives the response field descriptions and an example respons
 | error_code | 3-character code summarizing the transaction response. The error codes table describes all error_code responses. | 000 | N (3) |
 | auth_response_text | Text associated with the transaction error code. Special characters require URL encoding. | OK | A (64) |
 
-## Error codes
+### Error codes
 
 The following table gives descriptions for the `error_code` provided in the Response.
 
@@ -277,11 +270,11 @@ The following table gives descriptions for the `error_code` provided in the Resp
 | 815 | Account ID Duplicate | Account number already stored; use the transaction_id returned as the customer's account_id |
 | 818 | No record of provided transaction_id | Transaction ID isn't valid |
 
-# Request and Response Samples
+## Request and Response Samples
 
 This section provides sample requests with their associated sample response messages.
 
-## Sale WEB Transaction Sample
+### Sale WEB Transaction Sample
 
 This section provides a sample of a sale request and response message for a web-based (online) authorization. The transaction is for $0.15 and comes from the customer's checking account. The response provides the `transaction_id` and confirms that the transaction was successfully received by MerchantE.
 
@@ -297,7 +290,7 @@ Host: cert.merchante-solutions.com
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &transaction_type=H
 &account_num=1234567890123
@@ -315,12 +308,12 @@ profile_id=xxx
 ### Response
 
 ```text
-transaction_id=755f9180808f37258abe61cb76e3d65e
+transaction_id=755f9180808f37258abe61cb76e3xxxx
 &error_code=000
 &auth_response_text=OK
 ```
 
-## Credit PPD Transaction Sample
+### Credit PPD Transaction Sample
 
 This section provides a sample of a credit request and response message for a prearranged payment and deposit (PPD) authorization. The refund is for $0.15 and goes to the customer's checking account. The response provides the `transaction_id` and confirms that the transaction was successfully received by MerchantE.
 
@@ -336,7 +329,7 @@ Host: cert.merchante-solutions.com
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &transaction_type=H
 &account_num=1234567890123
@@ -353,12 +346,12 @@ profile_id=xxx
 ### Response
 
 ```text
-transaction_id=osi83180808f37258abe61cb76e3d08z
+transaction_id=osi83180808f37258abe61cb76e3xxxx
 &error_code=000
 &auth_response_text=OK
 ```
 
-## Store Account Sample
+### Store Account Sample
 
 This section provides a sample of a request to store a new account number. The response provides the `transaction_id` and confirms that the account number was successfully received and stored by MerchantE.
 
@@ -374,8 +367,8 @@ Host: cert.merchante-solutions.com
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxxx
-&profile_key=xxxx
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=H
 &ach_request=STORE
 &account_num=11111111111111111
@@ -384,12 +377,12 @@ profile_id=xxxx
 ### Response
 
 ```text
-transaction_id=c0ed89a21f193873bd9714d6b660374d
+transaction_id=c0ed89a21f193873bd9714d6b660xxxx
 &error_code=000
 &auth_response_text=Account Data Stored
 ```
 
-## Delete Account Sample
+### Delete Account Sample
 
 This section provides a sample of a request to delete an existing stored account number. The response provides the `transaction_id` and confirms that the account number was successfully deleted by MerchantE.
 
@@ -405,22 +398,22 @@ Host: cert.merchante-solutions.com
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxxx
-&profile_key=xxxx
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=H
 &ach_request=DELETE
-&account_id=c0ed89a21f193873bd9714d6b660374d
+&account_id=c0ed89a21f193873bd9714d6b660xxxx
 ```
 
 ### Response
 
 ```text
-transaction_id=f1b0e9c84a36358694797242cd87a02e
+transaction_id=f1b0e9c84a36358694797242cd87xxxx
 &error_code=000
 &auth_response_text=OK
 ```
 
-# Testing
+## Testing
 
 Before you can use the Payment Gateway ACH API:
 
@@ -436,7 +429,7 @@ The MerchantE certification servers are available 24 x 7 for unattended testing.
 Certification Host:
 [https://cert.merchante-solutions.com/mes-api/tridentApi](https://cert.merchante-solutions.com/mes-api/tridentApi)
 
-## Test ACH account numbers
+### Test ACH account numbers
 
 The following table lists test accounts that can be used during testing and certification.
 
@@ -446,7 +439,7 @@ The following table lists test accounts that can be used during testing and cert
 | 3300674738 | 121140399 |
 | 3300674723 | 121140399 |
 
-## ACH testing velocity settings
+### ACH testing velocity settings
 
 ACH accounts have limits on transaction volume, called *velocity settings*. The following table lists the velocity settings for the ACH test account by transaction type.
 
@@ -458,7 +451,7 @@ ACH accounts have limits on transaction volume, called *velocity settings*. The 
 | Period Count (30 Days) | 300 | 30 | 300 |
 | Period Amount (30 Days) | $50,000.00 | $5,000.00 | $50,000.00 |
 
-## Required fields for request types
+### Required fields for request types
 
 The following table explains the fields required for each request type supported by the ACH payment solution.
 
@@ -487,7 +480,7 @@ The following table explains the fields required for each request type supported
 
 **Note:** ++ Credit isn't available for WEB transactions. Use PPD or CCD to process credits for internet sales.
 
-## Version history with revisions and changelog
+### Version history with revisions and changelog
 
 | **Date** | **Change** |
 | ---------------------------- | -------------------------------------------------- |

@@ -9,8 +9,8 @@ The MerchantE by Omise (ME) Batch Processing API enables merchants and resellers
 The following documents are supporting documentation for this specification:
 
 - MerchantE Payment Gateway Specification.
-- MerchantE technical documentation is available at: <http://merchante.com/developer-portal>.
-- The PCI Security Standards Council manages the rules that merchants must follow when using payment cards. Those rules are available at <https://www.pcisecuritystandards.org/>.
+- MerchantE technical documentation is available at: [https://www.merchante.com/developer-portal](https://www.merchante.com/developer-portal).
+- The PCI Security Standards Council manages the rules that merchants must follow when using payment cards. Those rules are available at [https://www.pcisecuritystandards.org/](https://www.pcisecuritystandards.org/).
 
 ## Batch Processing Overview
 

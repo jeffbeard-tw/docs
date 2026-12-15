@@ -1,22 +1,19 @@
----
-title: "Sub-Merchant API Guide"
----
 
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
+# Sub-Merchant API Specification
+
+## Summary
 
 This document describes how a Payment Facilitator can onboard sub-merchants. This allows the Payment Facilitator to process payments for the sub-merchant using their merchant Identification number. The Sub-Merchant API has been adapted from the Partner to Portal API to allow for sub-merchants to be more quickly onboarded.
 
-## Documentation
+### Documentation
 
-MerchantE by Omise (ME) technical documentation is available at: [https://merchante.com/developer-portal](https://www.merchante.com/developer-portal).
+MerchantE by Omise (ME) technical documentation is available at: [https://www.merchante.com/developer-portal](https://www.merchante.com/developer-portal).
 
 The **PCI Security Standards Council** manages the rules that merchants must follow when using payment cards. Those rules are available at: [https://www.pcisecuritystandards.org/](https://www.pcisecuritystandards.org/).
 
 The **North American Industry Classification System** (NAICS) is used by the United States, Canada, and Mexico to classify businesses by industry. Each business is classified into a six-digit NAICS code number based on the majority of activity at the business. The United States Census Bureau NAICS lookup can be found here: [https://www.census.gov/econ/isp/](https://www.census.gov/econ/isp/).
 
-# Sub-Merchant API Introduction
+## Sub-Merchant API Introduction
 
 A Payment Facilitator (PayFac) is a merchant that holds a payment processing account or a master merchant identification number. The PayFac can then onboard sub-merchants and allow them to operate under the master MID, greatly simplifying payment processing for the sub-merchant.
 
@@ -30,7 +27,7 @@ MechantE offers two options for PayFacs depending on the underwriting provider. 
 
 ![](media/image3.png)
 
-# Getting Started
+## Getting Started
 
 To get started using the MerchantE Sub-Merchant API, you must set up a PayFac account setup up after consultation with MerchantE Customer Service. This parent account will be used to populate data fields for sub-merchants. The structure of the data objects being sent and received through the API is summarized below. The hierarchy of objects is described below.
 
@@ -44,11 +41,11 @@ To get started using the MerchantE Sub-Merchant API, you must set up a PayFac ac
 
 ![](media/image4.png)
 
-# Certification
+## Certification
 
 Prior to utilizing the Sub-Merchant API in production, you must complete a certification process must be completed with MerchantE. A member of our certification team will work with you as the integration interest is identified. The primary goal of certification is to validate that the Sub-Merchant API request is accurately formed and successfully transmitted to MerchantE. The production endpoint will be shared after completing the certification process.
 
-# Aggregate Net Funding
+## Aggregate Net Funding
 
 MerchantE's PayFac-as-a-Service (PaaS) and Wholesale PayFac (WP) service offer several payment options depending on your needs. Aggregate Net Funding (ANF) allows you to have deposits combined into a single deposit from each card brand to minimize the number of Automated Clearing House (ACH) transactions needed to process your deposits. Enabling this feature will create one entry for Visa and Master, one entry for Discover, and one entry for American Express. This will greatly simplify your record keeping and reconciliation process.
 
@@ -60,7 +57,7 @@ You can check to see if Aggregate Net Funding has been enabled by checking the A
 
 To enable Aggregate Net Funding, contact [Customer Service](mailto:help@merchante.com).
 
-# Authentication
+## Authentication
 
 For a request to be successfully received by MerchantE, it must adhere to the following basic authentication process:
 
@@ -70,7 +67,7 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 
 1. The access token must be passed as Type: ```OATH 2.0``` with the authorization header in the create/update POST requests to the production endpoint.
 
-## Request Parameters
+### Request Parameters
 
 | **Parameter** | **Value** | **Notes** |
 | -------------------- | ------------------------------ | -------------------------------------------------- |
@@ -78,9 +75,9 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 | client_id | *To be provided by SE* | Different for each sandbox/org |
 | client_secret | *To be provided by SE* | Different for each sandbox/org |
 | username | partnerportalapi@merchante.com.cert | Different for each sandbox/org |
-| password | `{{Password+Security_Token}}` | Provided by secure Email, Security Token is not always required depending on the org configuration |
+| password | {{Password+Security_Token}} | Provided by secure Email, Security Token is not always required depending on the org configuration |
 
-# Merchant Application Fields
+## Merchant Application Fields
 
 The Sub-Merchant API can accept both partial and complete applications. Complete applications contain all the required business information necessary for underwriting.
 
@@ -116,7 +113,7 @@ For the initial request, it's important to use the sample requests, field lists,
 
 Please contact the Partner Support team for help with any questions.
 
-# Response Field Definitions
+## Response Field Definitions
 
 These fields are shown in both the *create* and *update* responses.
 
@@ -134,9 +131,9 @@ These fields are shown in both the *create* and *update* responses.
 
 - **Message -** A string of text that indicates if a specific data object was created/updated successfully. (e.g., "Business Checking Account Created Successfully.").
 
-# API Endpoints
+## API Endpoints
 
-## POST Authorization Token Sample
+### POST Authorization Token Sample
 
 Provide the Authentication Request Parameters in the body of the request. The body of the response will contain the access_token. The access_token will expire after 24 hours. The request URL will depend on the environment being used. The following URL is for the production environment.
 
@@ -159,7 +156,7 @@ https://test.salesforce.com/services/oauth2/token \
 
 ```json
 {
-    "access_token": "<ACCESS_TOKEN>",
+    "access_token": "00D010000004dsT!AQYAQI3isNW7pNfc9jsoJ8FIt2vghuNI4R3yNKhgM2yZZ6p2hyd7pEQ09Ep6U6_tgGiQhuW5fauhWwlhHGkMqMMSIWB6KTTA",
     "instance_url": "https://merchante-solutions--cert.my.salesforce.com",
     "id": "https://test.salesforce.com/id/00D010000004dsTEAQ/00501000002KdrmAAC",
     "token_type": "Bearer",
@@ -168,15 +165,15 @@ https://test.salesforce.com/services/oauth2/token \
 }
 ```
 
-## POST Create and Update Records
+### POST Create and Update Records
 
 Use the access_token in the Authorization section of the request.
 
 **Note:** The host may be different for each organization. Use instance_url from Authorization Token response.
 
-## POST Create Application Sample
+### POST Create Application Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/** **POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**POST {instance_url}/services/apexrest/merchant-application-payfac/**
 
 Set the Is_ME_Underwriting__c parameter:
 
@@ -297,9 +294,9 @@ Set the Is_ME_Underwriting__c parameter:
 ]
 ```
 
-## POST Update Record Sample
+### POST Update Record Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/** **POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**POST {instance_url}/services/apexrest/merchant-application-payfac/**
 
 ### Request
 
@@ -374,13 +371,13 @@ Set the Is_ME_Underwriting__c parameter:
 ]
 ```
 
-## POST Create Attachment Sample
+### POST Create Attachment Sample
 
 **Note:** Opportunity ID is a required field for submitting attachments. This request contains both a plain text and an image file converted to Base64.
 
 **File Attachment Size Limit:** 100 MB
 
-**POST {instance_url}/services/data/v54.0/composite/tree/Attachment** **POST {instance_url}/services/data/v54.0/composite/tree/Attachment**
+**POST {instance_url}/services/data/v54.0/composite/tree/Attachment**
 
 ### Request
 
@@ -423,7 +420,7 @@ Set the Is_ME_Underwriting__c parameter:
 }
 ```
 
-## GET Created Records
+### GET Created Records
 
 You can use the Opportunity_Id from the Create Application Response to retrieve the stored business data for an opportunity and review the information for accuracy and completeness.
 
@@ -431,9 +428,9 @@ Opportunity_Id refers to the SFId value associated with the ObjectType: Opportun
 
 **Note:** Use the access_token in the Authorization section of the request.
 
-## GET Application Status Sample
+### GET Application Status Sample
 
-**GET {instance_url}/services/apexrest/merchant-application-status/**{OPPORTUNITY_ID} **GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}**
+**GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}**
 
 ### Wholesale PayFac Response
 
@@ -478,9 +475,9 @@ Opportunity_Id refers to the SFId value associated with the ObjectType: Opportun
 }
 ```
 
-# Field Descriptions
+## Field Descriptions
 
-## Business Entity and Business Owner Descriptions
+### Business Entity and Business Owner Descriptions
 
 Key parts of any merchant application include defining the *business entity type* and the *ownership role* of the beneficial owner(s).
 
@@ -488,12 +485,12 @@ Key parts of any merchant application include defining the *business entity type
 
 | **Entity or Business Type** | **Information Required On:** | **Data Required** | **Notes** |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sole Proprietorship (one single owner) | Sole Owner (principal) | Full Name<br />Physical Address<br />Social Security Number<br />DOB | Sole Proprietorships can only have one owner |
-| Partnership, Limited Liability Company, Privately Held Corporation | Any Owner with 25% or more ownership interest, and Controlling Authority (one individual only) | Full Name<br />Physical Address<br />Social Security Number<br />DOB<br />% Ownership<br />Title | It is possible for an owner to also satisfy the obligation of Controlling Authority in the business. |
-| Tax Exempt (e.g. NPO, Political Campaign) | Controlling Authority (one individual only) | Full Name<br />Physical Address<br />Social Security Number<br />DOB<br />Title | Tax Exempt entity must be granted tax exempt status from the IRS via a 501(c)(2)(3) form |
-| Government | Controlling Authority (one individual only) | Full Name<br />Title | Applies to Federal, State, and Local |
-| Publicly Traded Corporation | Controlling Authority (one individual only) | Full Name<br />Title | A US Public Corporation trades on a US Stock Exchange such as the NASDAQ or NYSE. UW must collect the Company's Ticker Symbol (can be entered on the notes section). |
-| Financial Institution | Controlling Authority (one individual only) | Full Name<br />Title | A Corporation Entity type, whether Public or Private, can also be a Financial Institution. If the Financial Institution is regulated by a Federal or State regulator, only the full name and title is required on the Controlling Authority at the Financial Institution. |
+| Sole Proprietorship (one single owner) | Sole Owner (principal) | Full Name<br>Physical Address<br>Social Security Number<br>DOB | Sole Proprietorships can only have one owner |
+| Partnership, Limited Liability Company, Privately Held Corporation | Any Owner with 25% or more ownership interest, and Controlling Authority (one individual only) | Full Name<br>Physical Address<br>Social Security Number<br>DOB<br>% Ownership<br>Title | It is possible for an owner to also satisfy the obligation of Controlling Authority in the business. |
+| Tax Exempt (e.g. NPO, Political Campaign) | Controlling Authority (one individual only) | Full Name<br>Physical Address<br>Social Security Number<br>DOB<br>Title | Tax Exempt entity must be granted tax exempt status from the IRS via a 501(c)(2)(3) form |
+| Government | Controlling Authority (one individual only) | Full Name<br>Title | Applies to Federal, State, and Local |
+| Publicly Traded Corporation | Controlling Authority (one individual only) | Full Name<br>Title | A US Public Corporation trades on a US Stock Exchange such as the NASDAQ or NYSE. UW must collect the Company's Ticker Symbol (can be entered on the notes section). |
+| Financial Institution | Controlling Authority (one individual only) | Full Name<br>Title | A Corporation Entity type, whether Public or Private, can also be a Financial Institution. If the Financial Institution is regulated by a Federal or State regulator, only the full name and title is required on the Controlling Authority at the Financial Institution. |
 
 **Ownership Roles**
 
@@ -503,7 +500,7 @@ Key parts of any merchant application include defining the *business entity type
 | Controlling Authority (Control Prong) | A single individual with significant responsibility for managing the merchant, such as an executive officer or senior manager (e.g., Chief Executive Officer, Chief Financial Officer, Chief Operating Officer, Managing Member, General Partner, President, Vice-President, Treasurer, or any other individual who regularly performs similar functions). |
 | Signing Authority | A signing authority can be either an owner or a controlling authority (or both, if applicable). |
 
-## Merchant Information
+### Merchant Information
 
 The Merchant Information section of the API collects demographic information about the merchant.
 
@@ -542,7 +539,7 @@ The Merchant Information section of the API collects demographic information abo
 | BET Table Details | BET Table | BET_Table_ID_API_Field__c | Quote Line Items | String | Lookup | | 255 | No | No |
 | Association ID | Association ID | Association_ID__c | Account | String (Id) | Lookup | | 18 | No | No |
 | MCC | MCC | MCC_API_Field__c | Account | String (Id) | Lookup | | 100 | Yes | Yes |
-| Sponsorship | Sponsorship | Sponsorship__c | Account | Picklist | | KeyBank (default)<br />Synovus<br />Fresno First | - | No | No |
+| Sponsorship | Sponsorship | Sponsorship__c | Account | Picklist | | KeyBank (default)<br>Synovus<br>Fresno First | - | No | No |
 | Association ID API Field | Association API ID API Field | Association_ID_API_Field__c | Account | String | Text | | 10 | Yes | Yes |
 
 **Location Codes**
@@ -555,7 +552,7 @@ The Merchant Information section of the API collects demographic information abo
 
 --None--, Afghanistan, Aland Islands, Albania, Algeria, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bolivia (Plurinational State of), Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, British Indian Ocean Territory, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cambodia, Cameroon, Canada, Cape Verde, Cayman Islands, Central African Republic, Chad, Chile, China, Chinese Taipei, Christmas Island, Cocos (Keeling) Islands, Colombia, Comoros, Congo, Congo (the Democratic Republic of the), Cook Islands, Costa Rica, Cote d'Ivoire, Croatia, Cuba, Curacao, Cyprus, Czech Republic, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Fiji, Finland, France, French Guiana, French Polynesia, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Heard Island and McDonald Islands, Holy See (Vatican City State), Honduras, Hungary, Iceland, India, Indonesia, Iran (Islamic Republic of), Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Japan, Jersey, Jordan, Kazakhstan, Kenya, Kiribati, Korea (Democratic People's Republic of), Korea (Republic of), Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Latvia, Lebanon, Lesotho, Liberia, Libyan Arab Jamahiriya, Liechtenstein, Lithuania, Luxembourg, Macao, Macedonia (the former Yugoslav Republic of), Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova (Republic of), Monaco, Mongolia, Montenegro, Montserrat, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal, Netherlands, New Caledonia, New Zealand, Nicaragua, Niger, Nigeria, Niue, Norfolk Island, Norway, Oman, Pakistan, Palestinian Territory (Occupied), Panama, Papua New Guinea, Paraguay, Peru, Philippines, Pitcairn, Poland, Portugal, Qatar, Reunion, Romania, Rwanda, Saint Barthelemy, Saint Helena (Ascension and Tristan da Cunha), Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, Samoa, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Sint Maarten (Dutch part), Slovakia, Slovenia, Solomon Islands, Somalia, South Africa, South Georgia and the South Sandwich Islands, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Svalbard and Jan Mayen, Swaziland, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania (United Republic of), Thailand, Timor-Leste, Togo, Tokelau, Tonga, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Tuvalu, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vanuatu, Venezuela (Bolivarian Republic of), Viet Nam, Virgin Islands (British), Wallis and Futuna, Western Sahara, Yemen, Zambia, Zimbabwe
 
-## Checking Account
+### Checking Account
 
 **Checking Account Fields**
 
@@ -569,10 +566,10 @@ The Merchant Information section of the API collects demographic information abo
 | Checking Account # | Checking Account # | Checking_Account__c | Business Checking Account | String | String | | 100 | Yes | Yes |
 | Transit Routing # | Transit Routing # | Transit_Routing__c | Business Checking Account | String | String | | 100 | Yes | Yes |
 | Years Open | Years Open | Years_Open__c | Business Checking Account | Integer | Integer | | 18 | Yes | Yes |
-| DDA Type | DDA Type | DDA_Type__c | Business Checking Account | String | Multi-Picklist | Deposit<br />Chargeback<br />Fees | 4099 | Yes | Yes |
+| DDA Type | DDA Type | DDA_Type__c | Business Checking Account | String | Multi-Picklist | Deposit<br>Chargeback<br>Fees | 4099 | Yes | Yes |
 | Checking Account Unique Field | Unique field to identify accounts. | Checking_Account_Unique_Field__c | Business Checking Account | String | String | | 3 | No | No |
 
-## Beneficial Owners
+### Beneficial Owners
 
 **Beneficial Owner Fields**
 
@@ -592,7 +589,7 @@ The Merchant Information section of the API collects demographic information abo
 | Title | Title | Title | Contact | String | String | | 128 | Yes | Yes |
 | Country | Mailing Country Code | MailingCountryCode | Contact | String | Picklist | | 10 | Yes | Yes |
 
-## Transaction Information
+### Transaction Information
 
 **Transaction Information Fields**
 
@@ -605,7 +602,7 @@ The Merchant Information section of the API collects demographic information abo
 | Days to Ship/Deliver | Days to Ship/Deliver | Days_to_Ship_Deliver__c | Opportunity | String | Picklist | | 255 | No | No |
 | Refund Policy | Refund Policy | Refund_Policy__c | Opportunity | String | Picklist | | 255 | No | No |
 
-# API Validation Rules
+## API Validation Rules
 
 The API performs a set of validation rules applied to any request received.
 
@@ -669,17 +666,17 @@ The API performs a set of validation rules applied to any request received.
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --------------- | ------------------------- | ---------------------------------------- | -------------------- |
 | Quote Line Items | Business_Hub_Account_Service_Monthly_Fee__c must be set to NULL, or to either 0 or 29.95 | "The monthly Business Hub-Account Service Monthly fee must be $29.95 or $0.00." | Standard |
-| Quote Line Items | Only one field can be selected out of the below 3 fields in Quote Line Item/Fee Schedule Object:<br />- V/MC Diff Plus Plan<br />- V/MC Tiered Plan<br />- V/MC Pass Through Plan | Only One Fee schedule plan is allowed under Visa/Mastercard/Discover. | Standard |
-| Quote Line Items | Only one checkbox can be selected out of the below 2 fields in Quote Line Item Object:<br />- Amex Bundled Plan<br />- Amex Pass Through Plan | Only One Fee schedule plan is allowed under American Express | Standard |
-| Quote Line Items | If V/MC Diff. Plus Plan is checked, only the following list of fields can be submitted:<br />- V/MC Diff Plus Percentage<br />- V/MC Diff Plus Credit Qualified Per Item<br />- V/MC Diff Plus Credit Qualified Rate<br />- V/MC Diff Plus Debit Qualified Per Item<br />- V/MC Diff Plus Debit Qualified Rate | You cannot enter values in Visa/Mastercard/Discover Pass Through Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Diff Plus Plan is selected. | Standard |
-| Quote Line Items | If V/MC Pass Through Plan is checked, only the following list of fields can be submitted:<br />- V/MC Pass Through Per Item<br />- V/MC Pass Through Rate | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Pass Through Plan is selected. | Standard |
-| Quote Line Items | If V/MC Tiered Plan is checked, only the following list of fields can be submitted:<br />- V/MC Tiered Commercial Qual Per Item<br />- V/MC Tiered Commercial Qual Rate<br />- V/MC Tiered Credit Qualified Per Item<br />- V/MC Tiered Credit Qualified Rate<br />- V/MC Tiered Debit Qualified Per Item<br />- V/MC Tiered Debit Qualified Rate<br />- V/MC Tiered Mid Qual Per Item<br />- V/MC Tiered Mid Qual Rate<br />- V/MC Tiered Non Qual Per Item<br />- V/MC Tiered Non Qual Rate<br />- V/MC Tiered Rewards Rate<br />- V/MC Tiered Rewards Per Item | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Pass Through Plan fields when Visa/Mastercard/Discover Tiered Plan is selected. | Standard |
-| Quote Line Items | If Amex Pass Through Plan is checked, only the following list of fields can be submitted:<br />- Amex Pass Through Per Item<br />- Amex Pass Through Rate | You cannot enter values in American Express Bundled Plan fields when American Express Pass Through Plan is selected. | Standard |
-| Quote Line Items | If Amex Bundled Plan is checked, only the following list of fields can be submitted:<br />- Amex Bundled Per Item<br />- Amex Bundled Rate | You cannot enter values in American Express Pass Through Plan fields when American Express Bundled Plan is selected. | Standard |
+| Quote Line Items | Only one field can be selected out of the below 3 fields in Quote Line Item/Fee Schedule Object:<br>- V/MC Diff Plus Plan<br>- V/MC Tiered Plan<br>- V/MC Pass Through Plan | Only One Fee schedule plan is allowed under Visa/Mastercard/Discover. | Standard |
+| Quote Line Items | Only one checkbox can be selected out of the below 2 fields in Quote Line Item Object:<br>- Amex Bundled Plan<br>- Amex Pass Through Plan | Only One Fee schedule plan is allowed under American Express | Standard |
+| Quote Line Items | If V/MC Diff. Plus Plan is checked, only the following list of fields can be submitted:<br>- V/MC Diff Plus Percentage<br>- V/MC Diff Plus Credit Qualified Per Item<br>- V/MC Diff Plus Credit Qualified Rate<br>- V/MC Diff Plus Debit Qualified Per Item<br>- V/MC Diff Plus Debit Qualified Rate | You cannot enter values in Visa/Mastercard/Discover Pass Through Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Diff Plus Plan is selected. | Standard |
+| Quote Line Items | If V/MC Pass Through Plan is checked, only the following list of fields can be submitted:<br>- V/MC Pass Through Per Item<br>- V/MC Pass Through Rate | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Pass Through Plan is selected. | Standard |
+| Quote Line Items | If V/MC Tiered Plan is checked, only the following list of fields can be submitted:<br>- V/MC Tiered Commercial Qual Per Item<br>- V/MC Tiered Commercial Qual Rate<br>- V/MC Tiered Credit Qualified Per Item<br>- V/MC Tiered Credit Qualified Rate<br>- V/MC Tiered Debit Qualified Per Item<br>- V/MC Tiered Debit Qualified Rate<br>- V/MC Tiered Mid Qual Per Item<br>- V/MC Tiered Mid Qual Rate<br>- V/MC Tiered Non Qual Per Item<br>- V/MC Tiered Non Qual Rate<br>- V/MC Tiered Rewards Rate<br>- V/MC Tiered Rewards Per Item | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Pass Through Plan fields when Visa/Mastercard/Discover Tiered Plan is selected. | Standard |
+| Quote Line Items | If Amex Pass Through Plan is checked, only the following list of fields can be submitted:<br>- Amex Pass Through Per Item<br>- Amex Pass Through Rate | You cannot enter values in American Express Bundled Plan fields when American Express Pass Through Plan is selected. | Standard |
+| Quote Line Items | If Amex Bundled Plan is checked, only the following list of fields can be submitted:<br>- Amex Bundled Per Item<br>- Amex Bundled Rate | You cannot enter values in American Express Pass Through Plan fields when American Express Bundled Plan is selected. | Standard |
 
 **Note:** If a field exceeds the maximum length, the value will be truncated. Fields included: Legal City, DBA City, Physical Address City, Legal Street, DBA Street, Physical Address Street, Legal Name, Account Name.
 
-## Version History with Revisions and Changelog
+### Version History with Revisions and Changelog
 
 | **Date** | **Change Description** |
 | --------------- | ------------------------------------------------ |

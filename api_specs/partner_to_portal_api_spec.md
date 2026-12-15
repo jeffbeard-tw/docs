@@ -1,10 +1,8 @@
----
-title: "Partner to Portal API Guide"
----
+﻿
 
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
+# Partner to Portal API Specification
+
+## Introduction
 
 The MerchantE by Omise (ME) Partner to Portal API offers a streamlined process to pass merchant business information related to a sales opportunity, a partial application, or a completed application to MerchantE. This API model is based on the MerchantE application and the business information required to underwrite and onboard merchants with our company.
 
@@ -14,7 +12,7 @@ The merchant application and onboarding process is available not only through th
 
 The purpose of this document is to provide our partners with an informative reference to be utilized while successfully integrating with the Partner to Portal API offered by MerchantE. This API was designed to automate data entry in the Partner Portal user interface, enabling our partners' businesses to employ an automated approach to managing application and deal submission, and data propagation required for underwriting and onboarding merchants with MerchantE.
 
-## Documentation
+### Documentation
 
 MerchantE technical documentation is available at [https://www.merchante.com/developer-portal].
 
@@ -22,7 +20,7 @@ The PCI Security Standards Council manages the rules that merchants must follow 
 
 The North American Industry Classification System (NAICS) is used by the United States, Canada, and Mexico to classify businesses by industry. Each business is classified into a six-digit NAICS code number based on the majority of activity at the business. The United States Census Bureau NAICS lookup can be found here: [https://www.census.gov/econ/isp/](https://www.census.gov/econ/isp/).
 
-# Getting Started
+## Getting Started
 
 To get started using the MerchantE Partner to Portal API, you must first contact the MerchantE Partner Support team and request access. Once the use case is discussed and approved, you may receive additional documentation and consultation prior to implementing this tool. The design of the API allows it to be implemented for many use cases. For suggestions on how best to address your business needs, please contact the Partner Support team. When beginning the integration process, it's important to first understand the structure of the data objects. The hierarchy of objects is described below. The fields contained in these objects are described in the Request Field Data tables.
 
@@ -54,11 +52,11 @@ graph TD
     style QuoteLineItem fill:#3333FF,color:#ffffff,stroke:#05080D,stroke-width:2px
 ```
 
-# Certification
+## Certification
 
 Prior to utilizing the Partner to Portal API in production, a certification process must be completed. A member of the certification team will be assigned to work with each partner as the integration interest is identified. The primary goal of certification is to validate that the Partner API request is accurately formed and successfully transmitted to MerchantE prior to submitting production data for live merchants. The certification endpoint will be shared after approval to utilize the tool. The production endpoint will be shared after completing the certification process.
 
-# Authentication
+## Authentication
 
 For a request to be successfully received by MerchantE, it must adhere to the following basic authentication process:
 
@@ -67,17 +65,17 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 
 2. The access token must be passed as Type: ```OAUTH 2.0``` with the authorization header in the create/update POST requests to the production endpoint.
 
-## Request Parameters
+### Request Parameters
 
 | **Parameter** | **Value** | **Notes** |
 | --- | --- | --- |
 | grant\_type | password | Literal ```password``` text |
 | client\_id | (*To be provided by SE*) | Different for each sandbox/org |
 | client\_secret | (*To be provided by SE*) | Different for each sandbox/org |
-| username | partnerportalapi@merchante.com.cert | Different for each sandbox/org |
-| password | `{{Password+Security_Token}}` | Provided by secure Email, Security Token is not always required depending on the org configuration |
+| username | <partnerportalapi@merchante.com.cert> | Different for each sandbox/org |
+| password | {{Password+Security\_Token}} | Provided by secure Email, Security Token is not always required depending on the org configuration |
 
-# Merchant Application Fields
+## Merchant Application Fields
 
 The Partner to Portal API can accept both partial and complete applications. Partial applications can be submitted when a limited amount of information about the business is available and will be updated later through the API. Completed applications containing all the required information are needed for underwriting. The merchant application is broken up into the following sections:
 
@@ -129,7 +127,7 @@ The Product Support team will contact the Primary Contact if additional informat
 
 For more details, see [**Request Field Data**](#request-field-data-fields).
 
-# Response Field Definitions
+## Response Field Definitions
 
 These fields are shown in both the *create* and *update* responses.
 
@@ -147,17 +145,17 @@ These fields are shown in both the *create* and *update* responses.
 
 - Message - A string of text that indicates if a specific data object was created/updated successfully. (e.g., ```Business Checking Account Created Successfully.```).
 
-# Request and Response Examples
+## Request and Response Examples
 
 Utilizing the list of fields mentioned above, a request can be generated to transmit business data to the Partner Portal. Below are the sample requests and the expected responses to display the correct structure for the API requests. Attachments can be sent through the attachment endpoint utilizing the sample request below.
 
-## Attachment Requirements
+### Attachment Requirements
 
 - Less than 2 GB in size
 - Converted to Base64
 - Include the Opportunity ID in the request
 
-## Create Request (JSON)
+### Create Request (JSON)
 
 This is a sample Create request payload to the API:
 
@@ -514,7 +512,7 @@ This is a sample Create request payload to the API:
 }
 ```
 
-## Create Response (JSON)
+### Create Response (JSON)
 
 This is the expected response payload from the Create request:
 
@@ -595,7 +593,7 @@ This is the expected response payload from the Create request:
 
 **Note:** The ```id``` field below represents the SFId of the ObjectType being updated. The following JSON structure should be utilized for an update request, which includes the object update IDs:
 
-## Update Request (JSON)
+### Update Request (JSON)
 
 This is a sample Update request payload:
 
@@ -958,7 +956,7 @@ This is a sample Update request payload:
 }
 ```
 
-## Update Response (JSON)
+### Update Response (JSON)
 
 This is a sample Update response payload:
 
@@ -1037,7 +1035,7 @@ This is a sample Update response payload:
 ]
 ```
 
-## Attachment Submission (JSON)
+### Attachment Submission (JSON)
 
 This is a sample request with both a plain text file and an image file converted to Base64.
 
@@ -1065,54 +1063,54 @@ This is a sample request with both a plain text file and an image file converted
 }
 ```
 
-# GET Calls for the Created Records
+## GET Calls for the Created Records
 
 Utilizing information from the Create Application Response, a request can be made to retrieve information for review. Below are the API endpoints used to retrieve information.
 
 Opportunity\_Id refers to the SFId value associated with the *ObjectType: Opportunity*. Similarly, Quote\_Id refers to the SFId value associated with the *ObjectType: Quote*.
 
-## GET Opportunity
+### GET Opportunity
 
 ```http
 GET /services/data/v54.0/sobjects/Opportunity/{opportunity_id}
 ```
 
-## GET Account
+### GET Account
 
 ```http
 GET /services/data/v54.0/sobjects/Opportunity/{opportunity_id}/Account
 ```
 
-## GET Contacts
+### GET Contacts
 
 ```http
 GET /services/data/v54.0/sobjects/Opportunity/{opportunity_id}/Account/Contacts
 ```
 
-## GET Business Checking Accounts
+### GET Business Checking Accounts
 
 ```http
 GET /services/data/v54.0/sobjects/Opportunity/{opportunity_id}/Account/
 Business_Checking_Accounts__r
 ```
 
-## GET Quotes
+### GET Quotes
 
 ```http
 GET /services/data/v54.0/sobjects/Opportunity/{opportunity_id}/Quotes
 ```
 
-## GET Quote Line Items
+### GET Quote Line Items
 
 ```http
 GET /services/data/v54.0/sobjects/Quote/{quote_id}/QuoteLineItems
 ```
 
-# Business and Owner Descriptions
+## Business and Owner Descriptions
 
 Key parts of any merchant application include defining the *business entity type* and the *ownership role* of the beneficial owner(s). The following fields are included on the merchant application and can be transmitted through the Partner to Portal API.
 
-## Business Entity Type
+### Business Entity Type
 
 | **Entity or Business Type** | **Information Required On:** | **Data Required** | **Notes** |
 | --- | --- | --- | --- |
@@ -1123,7 +1121,7 @@ Key parts of any merchant application include defining the *business entity type
 | Publicly Traded Corporation | Controlling Authority (one individual only) | Full Name, Title | A US Public Corporation trades on a US Stock Exchange such as the NASDAQ or NYSE. UW must collect the Company's Ticker Symbol (can be entered on the notes section). |
 | Financial Institution | Controlling Authority (one individual only) | Full Name, Title | A Corporation Entity type, whether Public or Private, can also be a Financial Institution. If the Financial Institution is regulated by a Federal or State regulator, only the full name and title is required on the Controlling Authority at the Financial Institution. |
 
-## Ownership Roles
+### Ownership Roles
 
 | **Definitions** | **Descriptions** |
 | --- | --- |
@@ -1131,11 +1129,11 @@ Key parts of any merchant application include defining the *business entity type
 | Controlling Authority (Control Prong) | A single individual with significant responsibility for managing the merchant, such as an executive officer or senior manager (e.g., Chief Executive Officer, Chief Financial Officer, Chief Operating Officer, Managing Member, General Partner, President, Vice-President, Treasurer, or any other individual who regularly performs similar functions). |
 | Signing Authority | A signing authority can be either an owner or a controlling authority (or both, if applicable). |
 
-# Request Field Data {#request-field-data-fields}
+## Request Field Data {#request-field-data-fields}
 
 The following fields are included on the merchant application and can be transmitted through the Partner to Portal API.
 
-## Merchant Information
+### Merchant Information
 
 The Merchant Information section of the API collects demographic information about the merchant.
 
@@ -1329,7 +1327,7 @@ The Merchant Information section of the API collects demographic information abo
 | | Norfold Island | |
 | | Norway | |
 
-## Additional Information
+### Additional Information
 
 Additional Information data is collected in the API to describe the merchant's business.
 
@@ -1345,7 +1343,7 @@ Additional Information data is collected in the API to describe the merchant's b
 | Account Type | Opportunity | String | New Merchant, Conversion Merchant, Renewal Merchant, Cloned Merchant Deal | 256 | No |
 | Change Notes | Opportunity | String | | 65536 | No |
 
-## Beneficial Owners
+### Beneficial Owners
 
 Information about the Beneficial Owners for a business is collected in the API.
 
@@ -1369,7 +1367,7 @@ Information about the Beneficial Owners for a business is collected in the API.
 | | Contact | Boolean | | | Yes |
 | | Contact | Single | | 21 | No |
 
-## Transaction Payment Options
+### Transaction Payment Options
 
 The Transaction Payment Options portion of the API collects information about the merchant's processing history and preferences for processing options with MeS.
 
@@ -1415,7 +1413,7 @@ The Transaction Payment Options portion of the API collects information about th
 | Maximum Number of Transactions per Month Debit | Opportunity | Double | | 19 | No |
 | Maximum Number of Transactions per Month Credit | Opportunity | Double | | 19 | No |
 
-## Solutions
+### Solutions
 
 The Solutions portion collects information about the merchant's terminal and the many processing options available.
 
@@ -1499,7 +1497,7 @@ The Solutions portion collects information about the merchant's terminal and the
 | Interchange Optimization Administrator Email | Quote Line Items | String | | | No |
 | Money OUT Services | Quote Line Items | Boolean | | | No |
 
-## Fees
+### Fees
 
 The API collects information about the Fees and rates the merchant will be billed as part of their processing agreement.
 
@@ -1605,7 +1603,7 @@ The API collects information about the Fees and rates the merchant will be bille
 | ACH Additional Location Monthly Fee | Quote Line Items | Double | | | No |
 | ACH Additional Bank Account Monthly Fee | Quote Line Items | Double | | | No |
 
-## Equipment
+### Equipment
 
 The Equipment section of the API collects information about the type of equipment the merchant is using at their location.
 
@@ -1621,13 +1619,13 @@ The Equipment section of the API collects information about the type of equipmen
 | | Quote Line Items | String | | 201 | Yes |
 | | Quote Line Items | String | | 21 | No |
 
-# API Validation Rules
+## API Validation Rules
 
 The API performs a set of validation rules applied to any request received.
 
 **Note:** If any validation errors occur, the entire request is rejected and no information is saved. See the table below for validation rules and the errors returned in the response.
 
-## Account Rules
+### Account Rules
 
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --- | --- | --- | --- |
@@ -1647,7 +1645,7 @@ The API performs a set of validation rules applied to any request received.
 | Account | Legal Name field is required (field type is Name) | ```Legal Name: Enter valid Legal Name``` | Standard |
 | Account | Sponsorship field is required (field type is Picklist) | ```Sponsorship is required``` | Standard |
 
-## Business Checking Account Rules
+### Business Checking Account Rules
 
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --- | --- | --- | --- |
@@ -1655,7 +1653,7 @@ The API performs a set of validation rules applied to any request received.
 | Business Checking Account | Duplicate DDA Type Values (Not more than one Fee, Deposit and Chargeback DDA Type are allowed per Application) | ```Message```: ```Only one Deposit Type account is allowed., Only one Chargeback Type account is allowed., Only one Fee Type account is allowed.``` | Code |
 | Business Checking Account | Transit Routing Number should be of 9-digits | Upsert failed. First exception on row 0; first error: FIELD\_CUSTOM\_VALIDATION\_EXCEPTION, Please enter a valid 9 digit number.: \[Transit\_Routing\_\_c\]" | Standard |
 
-## Contact Rules
+### Contact Rules
 
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --- | --- | --- | --- |
@@ -1671,7 +1669,7 @@ The API performs a set of validation rules applied to any request received.
 | Contact | Contact required fields based on Ownership field on Account | Required fields missing. (Refer sheet2 for the required contact field list based on Ownership field in Account. ) | Code |
 | Contact | Contact Role field is required (field type is Picklist) | ```Contact Role is required``` | Standard |
 
-## Opportunity Rules
+### Opportunity Rules
 
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --- | --- | --- | --- |
@@ -1680,7 +1678,7 @@ The API performs a set of validation rules applied to any request received.
 | Opportunity | Account Type field is required (field type is Picklist) | ```Account Type is required``` | Standard |
 | Opportunity | RecordTypeId is required as Direct Merchant (field type is RecordType) | ```RecordTypeId is required as Direct Merchant``` | Standard |
 
-## Quote Line Item Rules
+### Quote Line Item Rules
 
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --- | --- | --- | --- |
@@ -1695,7 +1693,7 @@ The API performs a set of validation rules applied to any request received.
 
 **Note:** If a field exceeds the maximum length, the value will be truncated. Fields included: Legal City, DBA City, Physical Address City, Legal Street, DBA Street, Physical Address Street, Legal Name, Account Name.
 
-## Version History with Revisions and Changelog
+### Version History with Revisions and Changelog
 
 | **Date** | **Change Description** |
 | --- | --- |

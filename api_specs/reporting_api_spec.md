@@ -1,10 +1,7 @@
----
-title: "Reporting API Guide"
----
 
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
+# Reporting API Specification
+
+## Introduction
 
 The MerchantE by Omise platform provides a robust variety of reports to assist in reconciliation of card and ACH transactions. In addition to providing reports via the web, an API servlet is available for users that prefer to download the data into their own system in CSV format. An additional option to download data in XML format is also available.
 
@@ -14,15 +11,15 @@ The Report API servlet is available on all servers as:
 
 [**https://www.merchante-solutions.com/jsp/reports/report_api.jsp**](https://www.merchante-solutions.com/jsp/reports/report_api.jsp)
 
-This document describes the MerchantE (ME) Reporting Application Programming Interface (API). The following documents provide additional definition and background information. Refer to the following documents listed for applicable information:
+This document describes the MerchantE (ME) Reporting Application Programming Interface (API). The following documents provide additional definition and background information. Please refer to the following documents listed for applicable information:
 
 - [MerchantE Payment Gateway Specification](https://www.merchante.com/developer-portal/payment-gateway-api)
 
-# Available Reports
+## Available Reports
 
 The Reporting API provides access to several standard reports as well as customized queries.
 
-## List of ME Reports
+### List of ME Reports
 
 The following table provides the report ID for each report offered.
 
@@ -53,7 +50,7 @@ The following table provides the report ID for each report offered.
 
 **Note:** Custom Queries require consultation with an MerchantE representative. The representative will provide the query ID value to be used and any other necessary parameters.
 
-## Available Custom Queries
+### Available Custom Queries
 
 The following table lists the custom queries that are available. These queries can be sent using the Custom Queries report type.
 
@@ -63,11 +60,11 @@ The following table lists the custom queries that are available. These queries c
 | 284 | MasterCard ARDEF Table | Allows for download of the current MasterCard account range definition table. |
 | 286 | Discover ARDEF Data | Allows for download of the current Discover account range definition table. |
 
-# Parameters
+## Parameters
 
 There is a basic request message for the reporting available from ME.
 
-## Parameter Types
+### Parameter Types
 
 There is a basic request message for the reporting available from ME.
 
@@ -77,7 +74,7 @@ There is a basic request message for the reporting available from ME.
 | N              | Numeric                 |
 | B              | Boolean (true or false) |
 
-## Report Parameters
+### Report Parameters
 
 The following parameters can be provided depending on the report type.
 
@@ -104,11 +101,11 @@ The following parameters can be provided depending on the report type.
 | accountNumber | AN | 17 | Customer's bank account number. Required for Account Validation (dsReportId=29). Checking or savings accounts: 3–17 digits. |
 | routingNumber | N | 9 | Bank Routing/Transit (ABA) number. Required for Account Validation (dsReportId=29). |
 
-# Account Validation Report
+## Account Validation Report
 
 The **Account Validation Report** is used to check the validity of a bank account before submitting an ACH transaction. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Account Validation Request and Response Sample
+### Account Validation Request and Response Sample
 
 ### Request
 
@@ -146,11 +143,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 
 **Note:** Response Code responses are `Success`, `Account_Invalid`, `Error_Internal`, and `Error_Not_Subscribed`.
 
-# Batch Summary Report
+## Batch Summary Report
 
 The **Batch Summary Report** is used to view credit card totals and details by date and batch. This includes pre-settlement data for all card and payment types. The summary version provides batch and summary totals for each card type. The detailed version provides transaction level data. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Batch Summary Report – Summary Version Request and Response Samples
+### Batch Summary Report - Summary Version Request and Response Samples
 
 ### Request
 
@@ -191,7 +188,7 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Credits Cnt | Number of Credit Transactions        | 12     | N      |
 | Credits Amt | Dollar amount of Credit Transactions | 12     | N      |
 
-## Batch Summary Report - Detail Version Request and Response Samples
+### Batch Summary Report - Detail Version Request and Response Samples
 
 The following is a sample of Batch Summary Report request.
 
@@ -241,11 +238,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Tran Amount    | Transaction Amount          | 12     | N          |
 | Digital Wallet | Type of Digital Wallet      |        | AN         |
 
-# Settlement Summary Report
+## Settlement Summary Report
 
 The Settlement Summary Report is used to view credit card totals and details for transactions settled by MerchantE to the merchant’s bank deposit account. Transactions that will be funded by a third party are not included in this report. The summary version provides batch and summary totals for each card type. The detail version provides transaction level data. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Settlement Summary Report – Summary Version Request and Response Samples
+### Settlement Summary Report - Summary Version Request and Response Samples
 
 ### Request
 
@@ -289,7 +286,7 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Credits Amt | Dollar Amount of Credit Transactions | 12     | N      |
 | Net Amt     | (Sales Amt) - (Credit Amt)           | 12     | N      |
 
-## Settlement Summary Report – Detailed Version Request and Response Samples
+### Settlement Summary Report - Detailed Version Request and Response Samples
 
 ### Request
 
@@ -341,11 +338,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Trident Tran ID | Trident Transaction ID | 32 | AN |
 | Client Ref Num | Client Reference Number | 96 | AN |
 
-# Chargeback Adjustments Report
+## Chargeback Adjustments Report
 
 The Chargeback Adjustments report is used to identify individual chargebacks and determine the status of each chargeback. This report is only available in the detail version. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Chargeback Adjustments – Detail Version Request and Response Sample
+### Chargeback Adjustments - Detail Version Request and Response Sample
 
 ### Request
 
@@ -399,11 +396,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | CB Ref Num | Internal Tracking Number | 10 | N |
 | Terminal ID | The Profile ID | 20 | N |
 
-# Retrieval Request Report
+## Retrieval Request Report
 
 The Retrieval Request report is used to identify individual retrieval requests and determine the status of each request. This report is only available in the detail version. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Retrieval Request Report – Detail Version Request and Response Sample
+### Retrieval Request Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -447,11 +444,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Reason Code       | Reason for the Retrieval Request | 4      | AN         |
 | Retrieval Ref Num | Retrieval Reference Number       | 10     | N          |
 
-# Daily Interchange Summary Report
+## Daily Interchange Summary Report
 
 The **Daily Interchange** Report allows the merchant to view the interchange category for which each transaction has qualified and the number of transactions processed by that category. This report is only available in the detail version. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Daily Interchange Summary Report – Detail Version Request and Response Sample
+### Daily Interchange Summary Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -501,11 +498,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Reference | Internal tracking Number | 8 | N |
 | IC Due | Total Interchange Amount | 12 | AN |
 
-# FX Batch Summary Report
+## FX Batch Summary Report
 
 The FX Batch Summary Report provides the merchant with detail information about their International Transactions when using the FX currency conversion product. This report is only available in the detail version. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## FX Batch Summary Report – Detail Version Request and Response Sample
+### FX Batch Summary Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -557,11 +554,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Amount           | Native Currency Amount      | 12     | N          |
 | Amount USD       | USD Amount                  | 12     | N          |
 
-# International Retrieval Requests Report
+## International Retrieval Requests Report
 
 The International Retrieval Request Report is used to identify individual international retrieval requests and determine the status. This report is only available at the detail level. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## International Retrieval Request Report – Detail Version Request and Response Sample
+### International Retrieval Request Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -610,11 +607,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Type | Type of Retrieval | 50 | A/N |
 | Adjustment Date | Date the Adjustment was made to theMerchant’s Account | 10 | MM/DD/YYYY |
 
-# FX Interchange Summary Report
+## FX Interchange Summary Report
 
 The FX Interchange Summary Report assigns an Interchange rate to each transaction. This report is only available at the detail level. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## FX Interchange Summary Report – Detail Version Request and Response Sample
+### FX Interchange Summary Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -665,11 +662,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Tran Amount USD  | USD Amount                  | 12     | N          |
 | IC Due           | Total Interchange amount    | 12     | N          |
 
-# International Summary Settlement Report
+## International Summary Settlement Report
 
 This report provides detail of all Settled International transactions. This report is only available at the detail level. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## International Summary Settlement Report – Detail Version Request and Response Sample
+### International Summary Settlement Report - Detail Version Request and Response Sample
 
 ### Request
 
@@ -718,11 +715,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Currency Code | Native Currency Code | 4 | AN |
 | Tran Amount | Transaction Amount in Native Currency | 12 | N |
 
-# Authorization Log Report
+## Authorization Log Report
 
 The **Authorization Log Report** provides a real-time log of all authorization attempts as they are processed by the ME authorization network. This report is only available at the detail level. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Authorization log report – Detail Version Request and Response sample.
+### Authorization log report - Detail Version Request and Response sample.
 
 ### Request
 
@@ -781,11 +778,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Currency Code | Authorized Currency | 3 | ISO 3-DigitAlphaCurrency |
 | Digital Wallet | Type of Digital Wallet |  | AN |
 
-# Unsettled Payment Gateway Report
+## Unsettled Payment Gateway Report
 
 The Unsettled Payment Gateway Report shows all transaction spending settlement in the Payment Gateway. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Unsettled Payment Gateway Report Request and Response Sample
+### Unsettled Payment Gateway Report Request and Response Sample
 
 ### Request
 
@@ -823,11 +820,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Currency Code | Currency Type | 3 | A |
 | Amount | Dollar Amount of the Transaction | 12 | N |
 
-# Settled Payment Gateway Report
+## Settled Payment Gateway Report
 
 The Settled Payment Gateway Report shows all transactions settled in the Payment Gateway. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Settled Payment Gateway Report Request and Response Sample
+### Settled Payment Gateway Report Request and Response Sample
 
 ### Request
 
@@ -865,11 +862,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Currency Code | Currency Type | 3 | A |
 | Amount | Transaction Amount | 12 | N |
 
-# Rejected Payment Gateway Report
+## Rejected Payment Gateway Report
 
 The Rejected Payment Gateway Report shows all transactions that did not received approval in the Payment Gateway. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Rejected Payment Gateway Report Request and Response Sample
+### Rejected Payment Gateway Report Request and Response Sample
 
 ### Request
 
@@ -907,11 +904,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Transaction ID | Trident Transaction ID | 32 | AN |
 | Invoice Number | Invoice Number | 17 | AN |
 
-# Deposit Summary Report
+## Deposit Summary Report
 
 The Deposit Summary is a listing of all ACH entries made by MerchantE to the merchant’s bank deposit account. This report is only available in the detail version. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
-## Deposit Summary - Detail Version Request and Response Sample
+### Deposit Summary - Detail Version Request and Response Sample
 
 ### Request
 
@@ -948,13 +945,13 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Amount     | Amount of ACH Transaction | 12     | N               |
 | Reference  | ACH Reference Number      | 15     | N               |
 
-# Split Funding Summary Report
+## Split Funding Summary Report
 
 The Split Funding Summary Report is a report on transactions where the settlement amount is distributed across multiple recipients. For parameter definitions, see the [Report Parameters table](#report-parameters).
 
 The parameter **dsReportId=28** designates the report type as the Split Funding Summary.
 
-## Split Funding Summary Report Request and Response Sample
+### Split Funding Summary Report Request and Response Sample
 
 ### Request
 
@@ -992,11 +989,11 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | Split Amount | The amount of the transaction funded to the specified merchant | 12 | N |
 | Transaction Total | Full amount of the underlying transaction before splits are applied | 12 | N |
 
-# Custom Queries
+## Custom Queries
 
 Custom Queries are setup for the individual merchant. The most common Custom Query is to the Visa and MasterCard ARDEF tables. They are used to specify the query type for dsReportId=9.
 
-## Visa ARDEF Request and Response Sample
+### Visa ARDEF Request and Response Sample
 
 ### Request
 
@@ -1079,7 +1076,7 @@ curl https://www.merchante-solutions.com/jsp/reports/report_api.jsp \
 | ISSUER_COUNTRY | Country of Issuer BIN |
 | FUNDING_SOURCE | • C = Credit • D = Debit • P = Prepaid • H = Charge • R = Deferred Debit |
 
-## Mastercard ARDEF Request and Response Sample
+### Mastercard ARDEF Request and Response Sample
 
 ### Request
 
@@ -1130,7 +1127,7 @@ COUNT_LEVEL_IND","ACCOUNT_LEVEL_DATE"
 | ACCOUNT_LEVEL_IND | • N = No cardholder accounts within range are participants in Account Level Processing or Co-Brand Proprietary Card Program. • Y = Some cardholder accounts within range are participants in Account Level Processing or Co-Brand Proprietary Card Program. |
 | ACCOUNT_LEVEL_DATE | The account level activation date (yymmdd) |
 
-## Discover ARDEF Field Values
+### Discover ARDEF Field Values
 
 ### Field Descriptions
 
@@ -1147,7 +1144,7 @@ COUNT_LEVEL_IND","ACCOUNT_LEVEL_DATE"
 | FOREIGN_CARD_IND | Indicates country of issuance • 0 = U.S • 1 = Outside of the U.S. |
 | ACCOUNT_LEVEL_IND | Indicates if this IIN ranges have account level processing enabled: • 0 = No • 1 = Yes |
 
-## Mastercard GCMS and Licensed Product ID Field Values
+### Mastercard GCMS and Licensed Product ID Field Values
 
 ### Identifier Descriptions
 
@@ -1364,7 +1361,7 @@ COUNT_LEVEL_IND","ACCOUNT_LEVEL_DATE"
 | TCB | TPC | MasterCard Professional Card—Immediate Debit |
 | TPL | TPL | Platinum MasterCard—Immediate Debit |
 
-## Country Codes for Visa and Mastercard
+### Country Codes for Visa and Mastercard
 
 ### Country Codes
 
@@ -1602,7 +1599,7 @@ COUNT_LEVEL_IND","ACCOUNT_LEVEL_DATE"
 | Zambia | 894 | ZMB | ZM |
 | Zimbabwe | 716 | ZWE | ZW |
 
-## Chargeback and Retrieval Reason Codes
+### Chargeback and Retrieval Reason Codes
 
 ### Chargeback Descriptions
 
@@ -1705,7 +1702,7 @@ COUNT_LEVEL_IND","ACCOUNT_LEVEL_DATE"
 | Original Credit Transaction Not Accepted | 13.8 |  |  |  |
 | Non-receipt of Cash | 13.9 |  |  |  |
 
-## Appendix A: Required and Optional Fields for Report Requests
+### Appendix A: Required and Optional Fields for Report Requests
 
 Legend:
 R - Required field  
@@ -1726,7 +1723,7 @@ O - Optional field
 | Payment Gateway Settled Transactions | R | R | R |  |  |  |  |  |  |  |  |  | R | R | R |
 | Payment Gateway Rejected Transactions | R | R | R |  |  |  |  |  |  |  |  |  | R |  |  |
 
-## Version History with Revisions and Changelog
+### Version History with Revisions and Changelog
 
 | **Date** | **Description** |
 | ------------- | --------------- |

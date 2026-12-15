@@ -1,10 +1,4 @@
----
-title: "Payment Gateway API Guide"
----
-
-<div className="sr-only">
-  Documentation index for agents: [/llms.txt](/llms.txt). Append `.md` to any page URL for Markdown.
-</div>
+# Payment Gateway API Specification
 
 The MerchantE by Omise Payment Gateway API lets merchants and resellers process live credit card transactions.
 
@@ -82,15 +76,15 @@ amount to be returned to the customer varies by bank.
 
 ## International Processing and Currency
 
-By default, the system uses United States Dollars (currency_code=840).
 Contact your MerchantE representative to have your account approved for:
 
 - **International transactions**
 
 - **Foreign Currency Exchange (FX) transactions**
 
-For additional currency codes, see [ISO-4217 - Currency
-Codes](https://www.iso.org/iso-4217-currency-codes.html).
+MerchantE Foreign Currency Exchange (FX) supports Visa, Mastercard, and American Express. Discover is not supported.
+
+By default, the system uses United States Dollars (currency_code=840). For additional currency codes, see [ISO‑4217‑Currency‑Codes](https://www.iso.org/iso-4217-currency-codes.html).
 
 ### Payment Gateway BlueSnap Transactions
 
@@ -105,9 +99,9 @@ Codes](https://www.iso.org/iso-4217-currency-codes.html).
 | fraud_session_id | Required for all non-MOTO BlueSnap international transactions. Unique ID of the shopper whose device fingerprint information was collected on the checkout page. For more information, see [transactionFraudInfo](https://developers.bluesnap.com/v8976-JSON/reference/transaction-fraud-info). | Conditional | fbcc094208f54c0e974d56875c73af7a | Card Present Sale, Card Not Present Sale, Card Present, Pre-Authorization, Re-Authorization | AN (32) |
 | threed_secure_referenceId | Required for 3DS transactions. Sent by merchant to Payment Gateway after activating BlueSnap 3DS Token. This field is returned by a 3DT transaction and sent to BlueSnap as part of Pre-Authorization, Settle, and Sale transactions. | Conditional |  | Sale, Settle, Pre-Authorization | AN |
 
-# Risk Management and Security
+## Risk Management and Security
 
-## Address Verification Service (AVS)
+### Address Verification Service (AVS)
 
 The Address Verification Service lets merchants submit customer
 information, generally the billing address and ZIP code, in the
@@ -124,7 +118,7 @@ transactions for the best possible Interchange rate. You can use this
 service by submitting cardholder_street_address and cardholder_zip
 request fields. The response is available in the avs_result field.
 
-## Cardholder Verification Codes
+### Cardholder Verification Codes
 
 Each card issuer puts a three or four-digit security code on its card,
 though the companies use different names for the code.
@@ -143,14 +137,14 @@ occurs. The security code for a credit card cannot be saved after a
 transaction is authorized. You can use this service by submitting a cvv2
 request field. The response is available in the cvv2_result field.
 
-## Store Card
+### Store Card
 
 Merchants can securely store a cardholder account number and receive a
 32-character Globally Unique Identifier to use in its place. The
 ```transaction_id``` in the response from the Store Card request becomes the
 customer's `card_id`.
 
-## Commercial and Purchase Card Extended Data
+### Commercial and Purchase Card Extended Data
 
 Commercial and Purchase card requests may require additional information
 like purchase order or tax amount. Submitting this information is
@@ -159,16 +153,17 @@ rate. Find additional information about commercial and purchase cards in
 the Commercial and Purchase Cards request section and the Level 3
 Processing section.
 
-## Dynamic Doing Business As (DBA)
+### Dynamic Doing Business As (DBA)
 
-The use of Dynamic Doing Business As (DBA) requires ME Risk approval.
-For approval, make a [Sales Engineering support request](https://merchante.atlassian.net/servicedesk/customer/portal/12/create/101). Data in these fields will override the profile DBA
+The use of Dynamic Doing Business As (DBA) requires MerchantE Risk approval. For approval, make a [Sales Engineering support request](https://merchante.atlassian.net/servicedesk/customer/portal/12/create/101).
+
+Data in these fields will override the profile DBA
 data. The client must complete Payment Gateway Certification for this
 feature and provide a static prefix value of 3, 7, or 12 characters to
 be set in the merchant profile. If the merchant profile is not allowed
 to include this prefix, the Merchant DBA value will be used.
 
-### DBA Fields
+#### DBA Fields
 
 | **Name** | **Description** | **Required** | **Type** | **Comments** |
 | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -276,11 +271,11 @@ future.
 | device_id* | Unique identifier for the customer’s device, used for fraud detection and device fingerprinting | Optional | d7f3a9b2c1e8f5a0 | ANS (1-64) |
 | email_address* | Email associated with the consumer’s identity and transaction | Optional | `customer@example.com` | ANS (99) |
 | ip_address* | IP address of the consumer’s device at the time of the transaction. | Optional | 74.125.224.72 | ANS (1-45) |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000... | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | store_card | Creates permanent token request | Optional | y | AN (1) |
 | transaction_id* | Unique identifier for the transaction. | Required | 8fc94e10b12130f4... | AN (32) |
-| transaction_type | **X** = Delete stored card<br /> **T** = Temporary token | Required | X | AN (1) |
+| transaction_type | **X** = Delete stored card<br> **T** = Temporary token | Required | X | AN (1) |
 
 **Note:** * Fields added for the Visa Digital Commerce Authentication Program.
 
@@ -304,7 +299,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_key=xxx&profile_id=94100006000500000010&card_number=484718xxxxxx6649&
+profile_key=xxx&profile_id=yyy&card_number=484718xxxxxx6649&
 card_exp_date=06/27&cvv2=123&transaction_amount=1.00&transaction_type=D&
 account_data_source=y&store_card=Y&cardholder_street_address=2201
 ```
@@ -333,7 +328,7 @@ or 30 minutes after creation, if unused.
 
 | **Field** | **Description** | **Required** | **Indicator Value / Definition** | **Type** |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| cit_mit_indicator | Use the value that best meets your use case. This is submitted in subsequent CoF transactions. | Conditional | Cardholder-Initiated:<br />**C101** — Credential-on-File (ad-hoc),<br />**C102** — Standing Order (variable amount and fixed frequency),<br />**C103** — Subscription (fixed amount and frequency),<br />**C104** — Installment (single purchase with known amount and set frequency) | AN (4) |
+| cit_mit_indicator | Use the value that best meets your use case. This is submitted in subsequent CoF transactions. | Conditional | Cardholder-Initiated:<br>**C101** — Credential-on-File (ad-hoc),<br>**C102** — Standing Order (variable amount and fixed frequency),<br>**C103** — Subscription (fixed amount and frequency),<br>**C104** — Installment (single purchase with known amount and set frequency) | AN (4) |
 | account_data_source | For details, see [Account Data Source](#account-data-source-code) (Include `account_data_source=Y` on subsequent temporary token sales with CIT.) | Conditional | Y=subsequent card on file (COF) | AN (1) |
 | card_on_file | Transaction is card on file. (Include `card_on_file=Y` on subsequent temporary token sales with CIT.) | Conditional | Y or N (default) | AN (1) |
 
@@ -356,8 +351,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &card_id=sc0c6382beba45e7b854eac7870be867
 &card_exp_date=1224
 &card_on_file=Y
@@ -394,8 +389,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &card_id=de2072a20064328c89fe1c84a8355819
 &card_on_file=Y
 &transaction_amount=20.25
@@ -430,7 +425,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &card_number=5123012301230120
 &card_exp_date=1299
@@ -458,7 +453,7 @@ transaction_id=4d7b56e3107335999c4107aabefa3014
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -485,7 +480,7 @@ transaction_id=b88918d8aa5733feaf9e86ff30410e93
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -515,7 +510,7 @@ transaction_id=45fcf7051475322c8135abd9cb79bb9e
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &&card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -544,7 +539,7 @@ transaction_id=fe9d089026763613a4fa75d80e8c736c
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_number=400070xxxxxx1681
 &transaction_amount=1.00
 &transaction_type=D
@@ -573,7 +568,7 @@ transaction_id=d2e3f6856b253d72830496b83c3cdce5
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_number=400070xxxxxx1681
 &transaction_amount=1.00
 &transaction_type=D
@@ -635,8 +630,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &card_id=de2072a20064328c89fe1c84a8355819
 &card_on_file=Y
 &transaction_amount=20.25
@@ -673,8 +668,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &card_id=de2072a20064328c89fe1c84a8355819
 &card_on_file=Y
 &transaction_amount=20.25
@@ -700,7 +695,7 @@ transaction_id=7494336097193f7f9d9dd3f273f4bbdd
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &&card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -729,7 +724,7 @@ transaction_id=fe9d089026763613a4fa75d80e8c736c
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -759,7 +754,7 @@ transaction_id=45fcf7051475322c8135abd9cb79bb9e
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &&card_id=3c9c9624f7bd442a9cbb6f5acd367501
 &transaction_amount=1.00
 &transaction_type=D
@@ -800,7 +795,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &card_number=5123012301230120
 &card_exp_date=1299
@@ -922,7 +917,7 @@ marked for settlement.
 ##### Example Request Body Excerpt for transaction_type=D
 
 ```text
-profile_id=xxx&profile_key=yyy&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 ```
 
 #### Transaction Type P and S
@@ -938,13 +933,13 @@ transaction for capture.
 ##### Example First Request Body Excerpt for transaction_type=P
 
 ```text
-profile_id=xxx&profile_key=yyy&transaction_type=P
+profile_id=yyy&profile_key=xxx&transaction_type=P
 ```
 
 ##### Example Second Request Body Excerpt for transaction_type=S
 
 ```text
-profile_id=xxx&profile_key=yyy&transaction_type=S
+profile_id=yyy&profile_key=xxx&transaction_type=S
 ```
 
 For full examples of these requests, see the [Request Examples](#sale-sample).
@@ -977,7 +972,7 @@ DSS scope for merchants who architect their checkout flows this way.
 #### Example Request Body Excerpt for transaction_type=CT
 
 ```text
-profile_id=xxx&profile_key=yyy&transaction_type=CT&bin_number=400129374
+profile_id=yyy&profile_key=xxx&transaction_type=CT&bin_number=400129374
 ```
 
 ##### Response Codes for transaction_type=CT
@@ -1060,8 +1055,8 @@ If the card has expired, the expired date is submitted and the
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | D, where D denotes a sale. For more information, see the Transaction Types table. | Optional | D | AN (1) |
 | card_number | Payment card number. card_number is required if card_id or card_swipe is not used. | Conditional | 4012301230158 | N (5-22) |
 | moto_ecommerce_ind | Acceptable values are 5, 6, 7, and A. For more information, see the Customer Purchases table. | Required | 5 | AN (1) |
@@ -1087,8 +1082,8 @@ card present sale transactions:
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | D | AN (1) |
 | card_number | Payment card number. card_number is required if the card_swipe is not used. | Conditional | 4012301230158 | N (5-22) |
 | payment_account_reference | Response: Conditional. Payment Account Reference **AMEX Only:** Length has to be 35 and values should be 9 for request. **Other card types: Length must be 29 and values 9 for request.** | Optional | **AMEX:** 99999999999999999999999999999999999 **Other Cards:** 99999999999999999999999999999 | AN (29 or 35) |
@@ -1110,8 +1105,8 @@ present at the point of sale at the merchant's location.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | @ | AN (1) |
 | card_number | Payment card number. Do not send card_swipe or card_id if you send card_number. card_number is required if card_id is not used. | Conditional | 4012301230158 | N (5-22) |
 | payment_account_reference | Response: Conditional. Payment Account Reference **AMEX Only:** Length must be 35 and values should be 9 for request. **Other card types:** Length must be 29 and values 9 for request. | Optional | **AMEX:** 99999999999999999999999999999999999 **Other Cards:** 99999999999999999999999999999 | AN (29 or 35) |
@@ -1136,8 +1131,8 @@ present.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | @ | AN (1) |
 | card_number | Payment card number. card_number is required if card_id or card_swipe is not used. | Conditional | 4012301230158 | N (5-22) |
 | payment_account_reference | Response: Conditional. Payment Account Reference **AMEX Only:** Length must be 35 and values should be 9 for request. **Other card types:** Length must be 29 and values 9 for request. | Optional | **AMEX:** 99999999999999999999999999999999999 **Other Cards:** 99999999999999999999999999999 | AN (29 or 35) |
@@ -1163,8 +1158,8 @@ A Settlement transaction makes a payment following a pre-authorization.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_amount | Transaction amount | Required | 12.35 | N (12 (max)) |
 | transaction_type | S = capture pre-authorization | Required | S | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
@@ -1177,8 +1172,8 @@ A Re-Authorization is a payment made after the original transaction.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | J = re-authorization | Required | J | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 
@@ -1190,8 +1185,8 @@ If a surcharge is applied, it must also be refunded.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | Refund | Required | U | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 | transaction_amount | The amount of the transaction. Send transaction_amount when requesting a partial refund. |  | 12.30 | N (12) |
@@ -1206,8 +1201,8 @@ enabled to allow Credit requests.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | C = credit | Required | C | AN (1) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | @ | AN (1) |
 | card_number | Payment card number. card_number is required if card_id or card_swipe is not used. | Conditional | 4012301230158 | N (5-22) |
@@ -1225,8 +1220,8 @@ transaction, use Refund.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | Void | Required | V | AN (1) |
 | transaction_id | Unique identifier for the transaction. Use transaction_id from the pre-authorization transaction. | Required | 8fc94e10b12130f4... | AN (32) |
 
@@ -1234,16 +1229,16 @@ transaction, use Refund.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | Z = Batch Close | Required | Z | AN (1) |
 
 ## Verification
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | @ | AN (1) |
 | card_number | Payment card number. Do not send card_swipe or card_id if you send card_number. | Required | 4012301230158 | N (5-22) |
 | card_exp_date | Card expiration date, submit as MMYY | Required | 1222 | N (4) |
@@ -1272,8 +1267,8 @@ MerchantE recommends avoiding using offline transactions.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | account_data_source | If field is provided, there must be a value matching the card entry method from the **Account Data Source Code** table. | Required | @ | AN (1) |
 | card_number | Payment card number. Do not send card_swipe or card_id if you send card_number. | Required | 4012301230158 | N (5-22) |
 | card_exp_date | Card expiration date, submit as MMYY | Required | 1222 | N (4) |
@@ -1294,8 +1289,8 @@ MerchantE recommends avoiding using offline transactions.
 
 | **Field** | **Description** | **Required** | **Example** | **Type** |
 | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| profile_id | ID issued by MerchantE | Required | 94100099999900000001 | N (20) |
-| profile_key | API password assigned by MerchantE | Required | FhcOqsIRkbrsvhlq... | AN (32) |
+| profile_id | ID issued by MerchantE | Required | yyy | N (20) |
+| profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | transaction_type | I = Inquiry | Required | I | AN (1) |
 | retry_id | Allows Inquiry transaction of this request. |  | 987654 | AN (16 (max)) |
 
@@ -1495,7 +1490,7 @@ the Response.
 | 06P | Verification Data Fail |
 | 061 | Exc App Amt Lmt |
 | 062 | Restricted card (card invalid in this region or co
-|  |  |
+ |
 | 064 | Transaction does not fulfill AML requirement |
 | 065 | Exc W/D Freq Lmt |
 | 075 | PIN exceeded |
@@ -2010,7 +2005,7 @@ message.
 ### Request
 
 ```http
-profile_id=xxx&profile_key=yyy&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 &card_number=4189080409331656&card_exp_date=1230
 &transaction_amount=2439&moto_ecommerce_ind=5
 &cavv=BwABBJaSmIZUMzS?VMpKYAAAAAAA%3D
@@ -2037,11 +2032,11 @@ message.
 
 ```text
 transaction_amount=500.00
-&profile_key=EtLwsVwzcecgpHqkrNjhXPVyvUnEYHdn
+&profile_key=xxx
 &card_number=489533XXXXXX1119&transaction_type=D
 &card_exp_date=1228&cavv=AgAAAAAABk4DWZ4C28yUQAAAAAA%3D
 &requesterapp_name=ggl001&moto_ecommerce_ind=07
-&profile_id=xxx
+&profile_id=yyy
 ```
 
 ### Response
@@ -2072,7 +2067,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 &cardholder_street_address=123+Main&cardholder_zip=55555
 &transaction_amount=1.00&card_number=4012301230123010
 &card_exp_date=1222&invoice_number=123456
@@ -2108,7 +2103,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=P
+profile_id=yyy&profile_key=xxx&transaction_type=P
 &cardholder_street_address=123+Main&cardholder_zip=55555
 &transaction_amount=1.00&card_number=4012301230123010
 &card_exp_date=1222&invoice_number=123456
@@ -2143,7 +2138,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=S
+profile_id=yyy&profile_key=xxx&transaction_type=S
 &transaction_amount=1.00
 &transaction_id=6117bf65fc4f38b7bc0ca4cd46eed6d1
 &invoice_number=123456
@@ -2176,7 +2171,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=S
+profile_id=yyy&profile_key=xxx&transaction_type=S
 &transaction_amount=.25
 &transaction_id=a1c142982baa353a976252f7ccf3b18b
 &invoice_number=123456
@@ -2209,7 +2204,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=J
+profile_id=yyy&profile_key=xxx&transaction_type=J
 &transaction_id=72613b899e3937cfa33efa1711973c7d
 ```
 
@@ -2242,7 +2237,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 234
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &transaction_type=U
 &card_number=537143xxxxxx8489
@@ -2283,7 +2278,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=U
+profile_id=yyy&profile_key=xxx&transaction_type=U
 &transaction_id=e4f49b483d833695a39b2787c65bbef1
 ```
 
@@ -2314,7 +2309,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=U
+profile_id=yyy&profile_key=xxx&transaction_type=U
 &transaction_amount=0.60
 &transaction_id=9f57b14932943a198d51b6a5074fd916
 ```
@@ -2346,7 +2341,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 233
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &transaction_type=U
 &card_number=537143xxxxxx8489
@@ -2386,7 +2381,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 186
 
-profile_id=xxx
+profile_id=yyy
 &profile_key=xxx
 &transaction_type=C
 &card_number=537143xxxxxx8489
@@ -2425,7 +2420,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=V
+profile_id=yyy&profile_key=xxx&transaction_type=V
 &transaction_id=bd5661892d69399f8879cedb427879e7
 ```
 
@@ -2456,7 +2451,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=T&card_number=4012301230123010
+profile_id=yyy&profile_key=xxx&transaction_type=T&card_number=4012301230123010
 ```
 
 ### Response
@@ -2486,7 +2481,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=xxx&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 &card_id=km4l6keh90me92mb819c1ca6b28si45f
 &card_exp_date=1222&transaction_amount=1.00
 &cardholder_street_address=123+N.+Main
@@ -2521,7 +2516,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_key=xxx&profile_id=94100006000500000010&card_number=484718xxxxxx6649&
+profile_key=xxx&profile_id=yyy&card_number=484718xxxxxx6649&
 card_exp_date=06/27& transaction_amount=1.00&transaction_type=D&
 account_data_source=@&cardholder_street_address=2201&ccv2=123&
 store_card=Y
@@ -2556,7 +2551,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=X
+profile_id=yyy&profile_key=xxx&transaction_type=X
 &card_id=446650ab2a8b3df68390d170cbc0fa0a
 ```
 
@@ -2586,7 +2581,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=
+profile_id=yyy&profile_key=xxx&transaction_type=
 ```
 
 ### Response
@@ -2616,8 +2611,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=A
 &cardholder_street_address=123+Main
 &cardholder_zip=55555
@@ -2656,7 +2651,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 &cardholder_street_address=123+Main&cardholder_zip=55555
 &transaction_amount=1.00&card_number=4012301230123010
 &card_exp_date=1222&invoice_number=123456&retry_id=37964
@@ -2689,7 +2684,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=I&retry_id=123456
+profile_id=yyy&profile_key=xxx&transaction_type=I&retry_id=123456
 ```
 
 ### Response
@@ -2723,8 +2718,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=D
 &card_number=4012xxxxxxxx8888
 &card_exp_date=1222
@@ -2764,7 +2759,7 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 578
 
-profile_id=xxx&profile_key=yyy&transaction_type=D
+profile_id=yyy&profile_key=xxx&transaction_type=D
 &cardholder_street_address=123+Main&cardholder_zip=55555
 &transaction_amount=1.00&card_number=4012301230123010
 &card_exp_date=1222&invoice_number=123456&echo_productline=metals
@@ -2792,7 +2787,7 @@ card_number=537143xxxxxx8489
 &transaction_type=D
 &card_exp_date=0224
 &profile_key=xxx
-&profile_id=xxx
+&profile_id=yyy
 ```
 
 ### Response
@@ -2810,8 +2805,8 @@ transaction_id=7f84a42eeb393eafb76b327ec62eb693
 ### Request
 
 ```text
-profile_id=94100092289900000001
-&profile_key=khKNVGWcEHKwdwMcLBOFQKohaButvsbs
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=CT
 &bin_number=400129374
 ```
@@ -2829,8 +2824,8 @@ transaction_id=5e5852570045439dbca792f67c483dc8
 ### Request
 
 ```text
-profile_id=94100092289900000001
-&profile_key=khKNVGWcEHKwdwMcLBOFQKohaButvsbs
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=CT
 &bin_number=4001
 ```
@@ -2852,7 +2847,7 @@ example fails because `4001` is only 4 digits.
 
 ```text
 profile_key=xxx
-&profile_id=94100006000500000010
+&profile_id=yyy
 &card_number=484718xxxxxx6649
 &card_exp_date=06/27
 &transaction_amount=1.00
@@ -2953,7 +2948,7 @@ These are the AAV Fields.
 | cardholder_first_name | CHRIS | Y = Match |
 | cardholder_last_name | FROST | Y = Match |
 | cardholder_phone | 7035551212 | Y = Match |
-| cardholder_email This is an Internet Telephone Data (ITD) field. | CFFROST@EMAILADDRESS.COM | Y = Match |
+| cardholder_email This is an Internet Telephone Data (ITD) field. | <CFFROST@EMAILADDRESS.COM> | Y = Match |
 
 ### American Express Zero Value Account Verification Messaging (ZVAV) Table Fields
 
@@ -3164,8 +3159,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 750
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=D
 &cardholder_street_address=123
 &cardholder_zip=55555
@@ -3222,8 +3217,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 750
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=D
 &cardholder_street_address=123
 &cardholder_zip=55555
@@ -3281,8 +3276,8 @@ Accept: text/html, image/gif, image/jpeg, \*; q=.2, \*/\*; q=.2
 Connection: keep-alive
 Content-Length: 650
 
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &transaction_type=S
 &transaction_amount=1.00
 &transaction_id=0dd82a4f676730c1b789c1f43279dc40
@@ -3362,8 +3357,8 @@ and **card_exp_date**.
 ### Request body (Ready to cut and paste)
 
 ```text
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &cvv2=xxx
 &line_item_count=1
 &card_number=537144xxxxxx1660
@@ -3433,8 +3428,8 @@ Example 1 shows a Level 3/Corporate Card Sale that uses a **card_id**.
 ### Request body (Ready to cut and paste)
 
 ```text
-profile_id=xxx
-&profile_key=yyy
+profile_id=yyy
+&profile_key=xxx
 &tax_amount=0.00
 &cvv2=xxx
 &line_item_count=3
@@ -3452,7 +3447,7 @@ profile_id=xxx
 &transaction_type=D
 &card_id=xxx
 &moto_ecommerce_ind=7
-&profile_id=xxx
+&profile_id=yyy
 &echo_magento_version=Magento 2.4.6-p5 Community
 &cardholder_street_address=123 Main st
 ```
@@ -3474,6 +3469,7 @@ transaction_id=e45bbecbf92a39a8845ef84b8f94103b
 
 | **Date** | **Change** |
 | ---------------------------- | -------------------------------------------------- |
+| December 2026 | Updated FX support to MC, Amex, and Visa. |
 | November 2026 | Fixed transaction_type definition. |
 | October 2026 | Added code 083 for Visa. |
 | October 2026 | Added Requirement column back to tables from feedback. |
