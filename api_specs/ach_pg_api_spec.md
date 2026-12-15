@@ -1,3 +1,7 @@
+---
+title: Payment Gateway ACH API Guide
+---
+
 # Payment Gateway ACH API Specification
 
 The MerchantE by Omise Payment Gateway ACH API lets merchants process payments and refunds with checking account information through the Automated Clearing House (ACH) system.
