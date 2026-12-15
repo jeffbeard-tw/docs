@@ -83,11 +83,16 @@
   font-size: 0.875rem;
   line-height: 1.5;
 }
-/* Section headings: dark text in light mode, brand mint in dark mode. */
-[data-layout-item="content"] h2 {
+/* Headings (H1-H3): DM Sans, dark text in light mode, brand mint (Mint 300) in dark mode. */
+[data-layout-item="content"] h1,
+[data-layout-item="content"] h2,
+[data-layout-item="content"] h3 {
+  font-family: "DM Sans", sans-serif;
   color: #05080D;
 }
-.dark [data-layout-item="content"] h2 {
+.dark [data-layout-item="content"] h1,
+.dark [data-layout-item="content"] h2,
+.dark [data-layout-item="content"] h3 {
   color: #80FFBF;
 }
 
