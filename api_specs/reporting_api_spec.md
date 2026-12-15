@@ -1,4 +1,3 @@
-
 # Reporting API Specification
 
 ## Introduction
