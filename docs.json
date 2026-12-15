@@ -119,9 +119,18 @@
   "api": {
     "params": {
       "expanded": "all"
+    },
+    "examples": {
+      "languages": [
+        "",
+        "python"
+      ]
     }
   },
   "interaction": {
     "drilldown": true
+  },
+  "markdown": {
+    "schema": true
   }
 }
