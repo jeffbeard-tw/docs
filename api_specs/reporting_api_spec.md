@@ -1,3 +1,7 @@
+---
+title: Reporting API Guide
+---
+
 # Reporting API Specification
 
 ## Introduction
