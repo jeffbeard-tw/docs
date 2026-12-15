@@ -71,18 +71,14 @@
 "navbar": {
   "links": [
     {
-      "label": "About MerchantE",
-      "href": "https://www.merchante.com/"
-    },
-    {
       "label": "Support",
       "href": "https://www.merchante.com/support"
     }
   ],
   "primary": {
     "type":  "button",
-    "label": "Support",
-    "href": "https://www.merchante.com/support"
+    "label": "About MerchantE",
+    "href": "https://www.merchante.com/"
   }  
 },
   "contextual": {
