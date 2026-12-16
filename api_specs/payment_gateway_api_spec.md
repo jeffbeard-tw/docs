@@ -2948,7 +2948,7 @@ These are the AAV Fields.
 | cardholder_first_name | CHRIS | Y = Match |
 | cardholder_last_name | FROST | Y = Match |
 | cardholder_phone | 7035551212 | Y = Match |
-| cardholder_email This is an Internet Telephone Data (ITD) field. | <CFFROST@EMAILADDRESS.COM> | Y = Match |
+| cardholder_email This is an Internet Telephone Data (ITD) field. | `CFFROST@EMAILADDRESS.COM` | Y = Match |
 
 ### American Express Zero Value Account Verification Messaging (ZVAV) Table Fields
 

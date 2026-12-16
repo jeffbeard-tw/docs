@@ -72,7 +72,7 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 | grant\_type | password | Literal ```password``` text |
 | client\_id | (*To be provided by SE*) | Different for each sandbox/org |
 | client\_secret | (*To be provided by SE*) | Different for each sandbox/org |
-| username | <partnerportalapi@merchante.com.cert> | Different for each sandbox/org |
+| username | `partnerportalapi@merchante.com.cert` | Different for each sandbox/org |
 | password | {{Password+Security\_Token}} | Provided by secure Email, Security Token is not always required depending on the org configuration |
 
 ## Merchant Application Fields
