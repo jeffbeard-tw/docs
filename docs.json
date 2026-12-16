@@ -131,6 +131,7 @@
     "drilldown": true
   },
   "markdown": {
-    "schema": true
+    "schema": true,
+    "instructions": " For the full documentation index, see [llms.txt](/llms.txt)."
   }
 }
