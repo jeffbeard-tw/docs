@@ -79,7 +79,9 @@ paths:
       operationId: uploadRequestFile
       x-mint:
         content: |
-          > For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          <Visibility for="agents">
+            For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          </Visibility>
       requestBody:
         required: true
         content:
@@ -138,7 +140,9 @@ paths:
       operationId: getFileStatus
       x-mint:
         content: |
-          > For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          <Visibility for="agents">
+            For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          </Visibility>
       parameters:
         - name: userId
           in: query
@@ -186,7 +190,9 @@ paths:
       operationId: downloadResponseFile
       x-mint:
         content: |
-          > For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          <Visibility for="agents">
+            For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt).
+          </Visibility>
       parameters:
         - name: userId
           in: query
