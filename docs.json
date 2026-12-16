@@ -125,14 +125,13 @@
         "",
         "python"
       ]
-    },
-    "openapi": "split-funding-copy.yaml"
+    }
   },
   "interaction": {
     "drilldown": true
   },
   "markdown": {
     "schema": true,
-    "instructions": " For the full documentation index, see [llms.txt](/llms.txt)."
+    "instructions": " For the full documentation index, see [llms.txt](https://merchante.mintlify.site/llms.txt)."
   }
 }
