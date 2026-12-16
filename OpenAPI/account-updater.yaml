@@ -77,6 +77,9 @@ paths:
         
         **CRITICAL:** All fields must be exact length, padded with trailing spaces.
       operationId: uploadRequestFile
+      x-mint:
+        content: |
+          > For the full documentation index, see [llms.txt](/llms.txt).
       requestBody:
         required: true
         content:
@@ -133,6 +136,9 @@ paths:
         
         Filters: ALL (default), RESPONSE, NEW, ERROR
       operationId: getFileStatus
+      x-mint:
+        content: |
+          > For the full documentation index, see [llms.txt](/llms.txt).
       parameters:
         - name: userId
           in: query
@@ -178,6 +184,9 @@ paths:
         Success returns file data with Content-Disposition header.
         Error returns standard error response.
       operationId: downloadResponseFile
+      x-mint:
+        content: |
+          > For the full documentation index, see [llms.txt](/llms.txt).
       parameters:
         - name: userId
           in: query
