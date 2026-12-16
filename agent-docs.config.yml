@@ -1,0 +1,37 @@
+url: https://merchante.mintlify.site
+
+options:
+  samplingStrategy: curated
+  canonicalOrigin: https://merchante.mintlify.app
+  requestDelay: 200
+
+pages:
+  - https://merchante.mintlify.site/
+  - https://merchante.mintlify.site/quickstart
+  - https://merchante.mintlify.site/guides
+  - https://merchante.mintlify.site/api-reference
+  - https://merchante.mintlify.site/api-reference/account-updater/file-operations/check-file-status
+  - https://merchante.mintlify.site/api-reference/account-updater/file-operations/download-response-file
+  - https://merchante.mintlify.site/api-reference/account-updater/file-operations/upload-aus-request-file
+  - https://merchante.mintlify.site/api-reference/batch-processing/batch-processing/download-batch-response-file
+  - https://merchante.mintlify.site/api-reference/batch-processing/batch-processing/upload-batch-request-file
+  - https://merchante.mintlify.site/api-reference/partner-portal/attachments/submit-attachments
+  - https://merchante.mintlify.site/api-reference/partner-portal/authentication/get-authentication-token
+  - https://merchante.mintlify.site/api-reference/partner-portal/merchant-application/create-merchant-application
+  - https://merchante.mintlify.site/api-reference/partner-portal/merchant-application/update-merchant-application
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-account
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-business-checking-accounts
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-contacts
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-opportunity
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-quote-line-items
+  - https://merchante.mintlify.site/api-reference/partner-portal/retrieval/get-quotes
+  - https://merchante.mintlify.site/api-reference/payment-gateway/sales/process-payment-transaction
+  - https://merchante.mintlify.site/api-reference/split-funding/funding-amounts/create-or-modify-funding-amounts
+  - https://merchante.mintlify.site/api_specs/account_updater_api_spec
+  - https://merchante.mintlify.site/api_specs/ach_pg_api_spec
+  - https://merchante.mintlify.site/api_specs/batch_processing_api_spec
+  - https://merchante.mintlify.site/api_specs/partner_to_portal_api_spec
+  - https://merchante.mintlify.site/api_specs/payment_gateway_api_spec
+  - https://merchante.mintlify.site/api_specs/reporting_api_spec
+  - https://merchante.mintlify.site/api_specs/split_funding_api_spec
+  - https://merchante.mintlify.site/api_specs/submerchant_api_spec
