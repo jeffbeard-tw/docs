@@ -1,9 +1,8 @@
 ---
-title: Account Updater API Guide
+title: "Account Updater API Guide"
 ---
 
-
-# Account Updater API Specification
+# Account Updater API Guide
 
 ## Overview
 

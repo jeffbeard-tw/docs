@@ -1,8 +1,8 @@
 ---
-title: Reporting API Guide
+title: "Reporting API Guide"
 ---
 
-# Reporting API Specification
+# Reporting API Guide
 
 ## Introduction
 

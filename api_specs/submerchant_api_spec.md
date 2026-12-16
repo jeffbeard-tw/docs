@@ -1,5 +1,8 @@
+---
+title: "Sub-Merchant API Guide"
+---
 
-# Sub-Merchant API Specification
+# Sub-Merchant API Guide
 
 ## Summary
 

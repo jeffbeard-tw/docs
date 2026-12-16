@@ -1,4 +1,8 @@
-# Split Funding API Specification
+---
+title: "Split Funding API Guide"
+---
+
+# Split Funding API Guide
 
 ## Summary
 

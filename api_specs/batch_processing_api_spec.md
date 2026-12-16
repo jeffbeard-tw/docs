@@ -1,8 +1,8 @@
 ---
-title: Batch Processing API Guide
+title: "Batch Processing API Guide"
 ---
 
-# Batch Processing API Specification
+# Batch Processing API Guide
 
 ## Introduction
 

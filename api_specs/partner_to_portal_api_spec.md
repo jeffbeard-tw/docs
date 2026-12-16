@@ -1,6 +1,8 @@
-﻿
+﻿---
+title: "Partner to Portal API Guide"
+---
 
-# Partner to Portal API Specification
+# Partner to Portal API Guide
 
 ## Introduction
 
