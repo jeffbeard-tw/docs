@@ -275,7 +275,7 @@ future.
 | profile_key | API password assigned by MerchantE | Required | xxx | AN (32) |
 | store_card | Creates permanent token request | Optional | y | AN (1) |
 | transaction_id* | Unique identifier for the transaction. | Required | 8fc94e10b12130f4... | AN (32) |
-| transaction_type | **X** = Delete stored card<br> **T** = Temporary token | Required | X | AN (1) |
+| transaction_type | **X** = Delete stored card<br/> **T** = Temporary token | Required | X | AN (1) |
 
 **Note:** * Fields added for the Visa Digital Commerce Authentication Program.
 
@@ -328,7 +328,7 @@ or 30 minutes after creation, if unused.
 
 | **Field** | **Description** | **Required** | **Indicator Value / Definition** | **Type** |
 | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| cit_mit_indicator | Use the value that best meets your use case. This is submitted in subsequent CoF transactions. | Conditional | Cardholder-Initiated:<br>**C101** — Credential-on-File (ad-hoc),<br>**C102** — Standing Order (variable amount and fixed frequency),<br>**C103** — Subscription (fixed amount and frequency),<br>**C104** — Installment (single purchase with known amount and set frequency) | AN (4) |
+| cit_mit_indicator | Use the value that best meets your use case. This is submitted in subsequent CoF transactions. | Conditional | Cardholder-Initiated:<br/>**C101** — Credential-on-File (ad-hoc),<br/>**C102** — Standing Order (variable amount and fixed frequency),<br/>**C103** — Subscription (fixed amount and frequency),<br/>**C104** — Installment (single purchase with known amount and set frequency) | AN (4) |
 | account_data_source | For details, see [Account Data Source](#account-data-source-code) (Include `account_data_source=Y` on subsequent temporary token sales with CIT.) | Conditional | Y=subsequent card on file (COF) | AN (1) |
 | card_on_file | Transaction is card on file. (Include `card_on_file=Y` on subsequent temporary token sales with CIT.) | Conditional | Y or N (default) | AN (1) |
 

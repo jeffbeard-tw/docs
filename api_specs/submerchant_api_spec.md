@@ -75,7 +75,7 @@ For a request to be successfully received by MerchantE, it must adhere to the fo
 | client_id | *To be provided by SE* | Different for each sandbox/org |
 | client_secret | *To be provided by SE* | Different for each sandbox/org |
 | username | partnerportalapi@merchante.com.cert | Different for each sandbox/org |
-| password | {{Password+Security_Token}} | Provided by secure Email, Security Token is not always required depending on the org configuration |
+| password | `{{Password+Security_Token}}` | Provided by secure Email, Security Token is not always required depending on the org configuration |
 
 ## Merchant Application Fields
 
@@ -173,7 +173,7 @@ Use the access_token in the Authorization section of the request.
 
 ### POST Create Application Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**`POST {instance_url}/services/apexrest/merchant-application-payfac/`**
 
 Set the Is_ME_Underwriting__c parameter:
 
@@ -296,7 +296,7 @@ Set the Is_ME_Underwriting__c parameter:
 
 ### POST Update Record Sample
 
-**POST {instance_url}/services/apexrest/merchant-application-payfac/**
+**`POST {instance_url}/services/apexrest/merchant-application-payfac/`**
 
 ### Request
 
@@ -377,7 +377,7 @@ Set the Is_ME_Underwriting__c parameter:
 
 **File Attachment Size Limit:** 100 MB
 
-**POST {instance_url}/services/data/v54.0/composite/tree/Attachment**
+**`POST {instance_url}/services/data/v54.0/composite/tree/Attachment`**
 
 ### Request
 
@@ -430,7 +430,7 @@ Opportunity_Id refers to the SFId value associated with the ObjectType: Opportun
 
 ### GET Application Status Sample
 
-**GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}**
+**`GET {instance_url}/services/apexrest/merchant-application-status/{OPPORTUNITY_ID}`**
 
 ### Wholesale PayFac Response
 
@@ -485,12 +485,12 @@ Key parts of any merchant application include defining the *business entity type
 
 | **Entity or Business Type** | **Information Required On:** | **Data Required** | **Notes** |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sole Proprietorship (one single owner) | Sole Owner (principal) | Full Name<br>Physical Address<br>Social Security Number<br>DOB | Sole Proprietorships can only have one owner |
-| Partnership, Limited Liability Company, Privately Held Corporation | Any Owner with 25% or more ownership interest, and Controlling Authority (one individual only) | Full Name<br>Physical Address<br>Social Security Number<br>DOB<br>% Ownership<br>Title | It is possible for an owner to also satisfy the obligation of Controlling Authority in the business. |
-| Tax Exempt (e.g. NPO, Political Campaign) | Controlling Authority (one individual only) | Full Name<br>Physical Address<br>Social Security Number<br>DOB<br>Title | Tax Exempt entity must be granted tax exempt status from the IRS via a 501(c)(2)(3) form |
-| Government | Controlling Authority (one individual only) | Full Name<br>Title | Applies to Federal, State, and Local |
-| Publicly Traded Corporation | Controlling Authority (one individual only) | Full Name<br>Title | A US Public Corporation trades on a US Stock Exchange such as the NASDAQ or NYSE. UW must collect the Company's Ticker Symbol (can be entered on the notes section). |
-| Financial Institution | Controlling Authority (one individual only) | Full Name<br>Title | A Corporation Entity type, whether Public or Private, can also be a Financial Institution. If the Financial Institution is regulated by a Federal or State regulator, only the full name and title is required on the Controlling Authority at the Financial Institution. |
+| Sole Proprietorship (one single owner) | Sole Owner (principal) | Full Name<br/>Physical Address<br/>Social Security Number<br/>DOB | Sole Proprietorships can only have one owner |
+| Partnership, Limited Liability Company, Privately Held Corporation | Any Owner with 25% or more ownership interest, and Controlling Authority (one individual only) | Full Name<br/>Physical Address<br/>Social Security Number<br/>DOB<br/>% Ownership<br/>Title | It is possible for an owner to also satisfy the obligation of Controlling Authority in the business. |
+| Tax Exempt (e.g. NPO, Political Campaign) | Controlling Authority (one individual only) | Full Name<br/>Physical Address<br/>Social Security Number<br/>DOB<br/>Title | Tax Exempt entity must be granted tax exempt status from the IRS via a 501(c)(2)(3) form |
+| Government | Controlling Authority (one individual only) | Full Name<br/>Title | Applies to Federal, State, and Local |
+| Publicly Traded Corporation | Controlling Authority (one individual only) | Full Name<br/>Title | A US Public Corporation trades on a US Stock Exchange such as the NASDAQ or NYSE. UW must collect the Company's Ticker Symbol (can be entered on the notes section). |
+| Financial Institution | Controlling Authority (one individual only) | Full Name<br/>Title | A Corporation Entity type, whether Public or Private, can also be a Financial Institution. If the Financial Institution is regulated by a Federal or State regulator, only the full name and title is required on the Controlling Authority at the Financial Institution. |
 
 **Ownership Roles**
 
@@ -539,7 +539,7 @@ The Merchant Information section of the API collects demographic information abo
 | BET Table Details | BET Table | BET_Table_ID_API_Field__c | Quote Line Items | String | Lookup | | 255 | No | No |
 | Association ID | Association ID | Association_ID__c | Account | String (Id) | Lookup | | 18 | No | No |
 | MCC | MCC | MCC_API_Field__c | Account | String (Id) | Lookup | | 100 | Yes | Yes |
-| Sponsorship | Sponsorship | Sponsorship__c | Account | Picklist | | KeyBank (default)<br>Synovus<br>Fresno First | - | No | No |
+| Sponsorship | Sponsorship | Sponsorship__c | Account | Picklist | | KeyBank (default)<br/>Synovus<br/>Fresno First | - | No | No |
 | Association ID API Field | Association API ID API Field | Association_ID_API_Field__c | Account | String | Text | | 10 | Yes | Yes |
 
 **Location Codes**
@@ -566,7 +566,7 @@ The Merchant Information section of the API collects demographic information abo
 | Checking Account # | Checking Account # | Checking_Account__c | Business Checking Account | String | String | | 100 | Yes | Yes |
 | Transit Routing # | Transit Routing # | Transit_Routing__c | Business Checking Account | String | String | | 100 | Yes | Yes |
 | Years Open | Years Open | Years_Open__c | Business Checking Account | Integer | Integer | | 18 | Yes | Yes |
-| DDA Type | DDA Type | DDA_Type__c | Business Checking Account | String | Multi-Picklist | Deposit<br>Chargeback<br>Fees | 4099 | Yes | Yes |
+| DDA Type | DDA Type | DDA_Type__c | Business Checking Account | String | Multi-Picklist | Deposit<br/>Chargeback<br/>Fees | 4099 | Yes | Yes |
 | Checking Account Unique Field | Unique field to identify accounts. | Checking_Account_Unique_Field__c | Business Checking Account | String | String | | 3 | No | No |
 
 ### Beneficial Owners
@@ -666,13 +666,13 @@ The API performs a set of validation rules applied to any request received.
 | **Object** | **Type** | **Error** | **Validation Level** |
 | --------------- | ------------------------- | ---------------------------------------- | -------------------- |
 | Quote Line Items | Business_Hub_Account_Service_Monthly_Fee__c must be set to NULL, or to either 0 or 29.95 | "The monthly Business Hub-Account Service Monthly fee must be $29.95 or $0.00." | Standard |
-| Quote Line Items | Only one field can be selected out of the below 3 fields in Quote Line Item/Fee Schedule Object:<br>- V/MC Diff Plus Plan<br>- V/MC Tiered Plan<br>- V/MC Pass Through Plan | Only One Fee schedule plan is allowed under Visa/Mastercard/Discover. | Standard |
-| Quote Line Items | Only one checkbox can be selected out of the below 2 fields in Quote Line Item Object:<br>- Amex Bundled Plan<br>- Amex Pass Through Plan | Only One Fee schedule plan is allowed under American Express | Standard |
-| Quote Line Items | If V/MC Diff. Plus Plan is checked, only the following list of fields can be submitted:<br>- V/MC Diff Plus Percentage<br>- V/MC Diff Plus Credit Qualified Per Item<br>- V/MC Diff Plus Credit Qualified Rate<br>- V/MC Diff Plus Debit Qualified Per Item<br>- V/MC Diff Plus Debit Qualified Rate | You cannot enter values in Visa/Mastercard/Discover Pass Through Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Diff Plus Plan is selected. | Standard |
-| Quote Line Items | If V/MC Pass Through Plan is checked, only the following list of fields can be submitted:<br>- V/MC Pass Through Per Item<br>- V/MC Pass Through Rate | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Pass Through Plan is selected. | Standard |
-| Quote Line Items | If V/MC Tiered Plan is checked, only the following list of fields can be submitted:<br>- V/MC Tiered Commercial Qual Per Item<br>- V/MC Tiered Commercial Qual Rate<br>- V/MC Tiered Credit Qualified Per Item<br>- V/MC Tiered Credit Qualified Rate<br>- V/MC Tiered Debit Qualified Per Item<br>- V/MC Tiered Debit Qualified Rate<br>- V/MC Tiered Mid Qual Per Item<br>- V/MC Tiered Mid Qual Rate<br>- V/MC Tiered Non Qual Per Item<br>- V/MC Tiered Non Qual Rate<br>- V/MC Tiered Rewards Rate<br>- V/MC Tiered Rewards Per Item | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Pass Through Plan fields when Visa/Mastercard/Discover Tiered Plan is selected. | Standard |
-| Quote Line Items | If Amex Pass Through Plan is checked, only the following list of fields can be submitted:<br>- Amex Pass Through Per Item<br>- Amex Pass Through Rate | You cannot enter values in American Express Bundled Plan fields when American Express Pass Through Plan is selected. | Standard |
-| Quote Line Items | If Amex Bundled Plan is checked, only the following list of fields can be submitted:<br>- Amex Bundled Per Item<br>- Amex Bundled Rate | You cannot enter values in American Express Pass Through Plan fields when American Express Bundled Plan is selected. | Standard |
+| Quote Line Items | Only one field can be selected out of the below 3 fields in Quote Line Item/Fee Schedule Object:<br/>- V/MC Diff Plus Plan<br/>- V/MC Tiered Plan<br/>- V/MC Pass Through Plan | Only One Fee schedule plan is allowed under Visa/Mastercard/Discover. | Standard |
+| Quote Line Items | Only one checkbox can be selected out of the below 2 fields in Quote Line Item Object:<br/>- Amex Bundled Plan<br/>- Amex Pass Through Plan | Only One Fee schedule plan is allowed under American Express | Standard |
+| Quote Line Items | If V/MC Diff. Plus Plan is checked, only the following list of fields can be submitted:<br/>- V/MC Diff Plus Percentage<br/>- V/MC Diff Plus Credit Qualified Per Item<br/>- V/MC Diff Plus Credit Qualified Rate<br/>- V/MC Diff Plus Debit Qualified Per Item<br/>- V/MC Diff Plus Debit Qualified Rate | You cannot enter values in Visa/Mastercard/Discover Pass Through Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Diff Plus Plan is selected. | Standard |
+| Quote Line Items | If V/MC Pass Through Plan is checked, only the following list of fields can be submitted:<br/>- V/MC Pass Through Per Item<br/>- V/MC Pass Through Rate | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Tiered Plan fields when Visa/Mastercard/Discover Pass Through Plan is selected. | Standard |
+| Quote Line Items | If V/MC Tiered Plan is checked, only the following list of fields can be submitted:<br/>- V/MC Tiered Commercial Qual Per Item<br/>- V/MC Tiered Commercial Qual Rate<br/>- V/MC Tiered Credit Qualified Per Item<br/>- V/MC Tiered Credit Qualified Rate<br/>- V/MC Tiered Debit Qualified Per Item<br/>- V/MC Tiered Debit Qualified Rate<br/>- V/MC Tiered Mid Qual Per Item<br/>- V/MC Tiered Mid Qual Rate<br/>- V/MC Tiered Non Qual Per Item<br/>- V/MC Tiered Non Qual Rate<br/>- V/MC Tiered Rewards Rate<br/>- V/MC Tiered Rewards Per Item | You cannot enter values in Visa/Mastercard/Discover Diff Plus Plan fields and Visa/Mastercard/Discover Pass Through Plan fields when Visa/Mastercard/Discover Tiered Plan is selected. | Standard |
+| Quote Line Items | If Amex Pass Through Plan is checked, only the following list of fields can be submitted:<br/>- Amex Pass Through Per Item<br/>- Amex Pass Through Rate | You cannot enter values in American Express Bundled Plan fields when American Express Pass Through Plan is selected. | Standard |
+| Quote Line Items | If Amex Bundled Plan is checked, only the following list of fields can be submitted:<br/>- Amex Bundled Per Item<br/>- Amex Bundled Rate | You cannot enter values in American Express Pass Through Plan fields when American Express Bundled Plan is selected. | Standard |
 
 **Note:** If a field exceeds the maximum length, the value will be truncated. Fields included: Legal City, DBA City, Physical Address City, Legal Street, DBA Street, Physical Address Street, Legal Name, Account Name.
 
